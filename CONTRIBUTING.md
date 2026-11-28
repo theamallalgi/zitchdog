@@ -142,7 +142,41 @@ If the plugin does not already have a highlight group file under `lua/zitchdog/g
 
 ### `C.1.2` Adding Extras/Ports
 
-New ports for other tools go under `extras/`. Follow the structure and naming used by existing ports (for example `extras/kitty` or `extras/tmux`), and make sure the colors match the existing palette for the variant(s) you are porting.
+New ports for other applications and tools go under [zitchdog/extras](https://github.com/theamallalgi/zitchdog/tree/main/extras). Before adding a new integration, check whether support already exists. Existing integrations may need updating rather than creating a new one.
+
+#### The Color Palette
+
+Refer to the [README.md](https://github.com/theamallalgi/zitchdog/blob/main/README.md) or the [extras/colors](link) section for the individual color values.
+
+#### New Integrations
+
+Follow these guidelines when adding support for a new application:
+
+1. **All variants:** All available color variants must be implemented, currently `Grape` and `Pine`.
+   Partial implementations will not be accepted as new feature contributions.
+2. **File naming convention:** Theme files must follow the `zitchdog-<variant>.<ext>` naming convention.
+   For example, `zitchdog-pine.toml` or `zitchdog-grape.toml` (all lowercase).
+3. **README:** Every integration must include a `README.md` containing installation and configuration instructions.
+   This is mandatory. Screenshots and other images are not allowed.  
+   The README must document the installation steps, and any application-specific configuration required to use the theme.
+
+**Pull request title:** Keep it simple and follow this convention:
+```text
+feat(extras): add <application> theme support
+```
+For example: `feat(extras): add alacritty theme support`
+
+#### Updating Existing Integrations
+
+Existing integrations may be updated independently of the all-variants requirement above.
+
+Contributions addressing outdated configurations, compatibility issues, broken themes, or missing variants are welcome. There is no requirement to implement every variant when submitting a fix for an existing integration. However, any changes must maintain consistency with the official Zitchdog palettes and existing project conventions.
+
+**Pull request title:** Keep it simple and follow this convention:
+```text
+fix(extras/<application>): <description>
+```
+For example: `fix(extras/tmux): add status bar support`
 
 ## `C.2` Testing
 
