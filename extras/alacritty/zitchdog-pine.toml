@@ -1,37 +1,85 @@
-# colors (zitchdog - pine)
+# alacritty.conf - zitchdog-pine variant
+# see: https://github.com/theamallalgi/zitchdog/tree/main/extras/alacritty
 
 # primary colors
 [colors.primary]
-background = "#0d0910"
-foreground = "#844364"
+background = "#070508"
+foreground = "#9c467d"
 
 # cursor colors
 [colors.cursor]
-cursor = "#844364"
+cursor = "#c0c9c3"
 
 # selection colors
 [colors.selection]
-text = "CellForeground"
-background = "#150e19"
+# text = "CellForeground"
+text = "#c96d06"
+background = "#321c12"
 
 # normal colors
 [colors.normal]
-black = "#0d0910"
-red = "#e43728"
-green = "#46914d"
-yellow = "#e47833"
-blue = "#658264"
-magenta = "#844364"
+black = "#070508"
+red = "#ff4939"
+green = "#428c49"
+yellow = "#c96d06"
+blue = "#69689b"
+magenta = "#9c467d"
 cyan = "#188e5c"
-white = "#da7a64"
+white = "#b996a8"
 
 # bright colors
 [colors.bright]
-black = "#2c1e36"
-red = "#7c1d19"
-green = "#255f2e"
-yellow = "#7c441f"
-blue = "#35503b"
-magenta = "#45223b"
-cyan = "#0d5a35"
-white = "#ffa073"
+black = "#3c2c46"
+red = "#ff4939"
+green = "#428c49"
+yellow = "#c96d06"
+blue = "#69689b"
+magenta = "#9c467d"
+cyan = "#188e5c"
+white = "#b996a8"
+
+# dim colors
+[colors.dim]
+black = "#070508"
+red = "#a22533"
+green = "#33857f"
+yellow = "#a25846"
+blue = "#4568a1"
+magenta = "#5a2ca1"
+cyan = "#168f96"
+white = "#937b99"
+
+# vi mode cursor colors
+[colors.vi_mode_cursor]
+text = "#070508"
+cursor = "#c96d06"
+
+# search colors
+[colors.search.matches]
+foreground = "#428c49"
+background = "#08313f"
+
+[colors.search.focused_match]
+foreground = "#0b1618"
+background = "#428c49"
+
+# keyboard hint colors (URL hints)
+[colors.hints.start]
+foreground = "#c0c9c3"
+background = "#ff4939"
+
+[colors.hints.end]
+foreground = "#ff4939"
+background = "#481219"
+
+# line indicator colors
+[colors.line_indicator]
+foreground = "#c0c9c3"
+background = "#051177"
+
+# footer bar colors (search input)
+[colors.footer_bar]
+foreground = "#c0c9c3"
+background = "#051177"
+
+
