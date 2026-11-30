@@ -1,4 +1,4 @@
-<img width="1400" height="784" alt="Zitchdog" src="https://github.com/user-attachments/assets/1e30f0e9-64f3-45e2-96ff-a1e597cff9ed" />
+<img width="1400" height="784" alt="Zitchdog" src="https://github.com/user-attachments/assets/46151b18-c4bf-49fa-aa8c-a389b891b0f8" />
 
 ## Zitchdog
 
