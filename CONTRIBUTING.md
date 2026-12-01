@@ -18,7 +18,7 @@ Thank you for considering contributing to **Zitchdog**. Bug fixes, plugin suppor
 
 ### 2.1 Branch Naming
 
-Branch names should follow the same conventional style used for commits.
+Branch names should follow the same conventional style used for commits.  
 Use a valid Conventional Commit type as the branch prefix.
 
 ```text
@@ -110,10 +110,10 @@ Following Conventional Commit naming conventions is encouraged for consistency, 
 - fix(nvim): duplicate highlight group keys in `groups/editor.lua`
 - low contrast in floating windows
 
-> Please do not overthink the wording.
-> You are a human communicating an idea to other humans, and natural language is enough.
-> The use of **Generative AI** to write or format simple issue reports is discouraged.
-> There is no need to use AI for something as simple as explaining a bug or suggesting an idea.
+> Please do not overthink the wording.  
+> You are a human communicating an idea to other humans, and natural language is enough.  
+> The use of **Generative AI** to write or format simple issue reports is discouraged.  
+> There is no need to use AI for something as simple as explaining a bug or suggesting an idea.  
 
 ## 4. Code and Project Guidelines
 
@@ -128,8 +128,8 @@ Keep contributions simple, focused, and consistent with the project.
 - Finally, and perhaps most importantly: **READ THE CODE**.
 
 > [!IMPORTANT]
-> Zitchdog aims to remain lightweight and straightforward,
-> not a collection of support files for every possible plugin or tool.
+> Zitchdog aims to remain lightweight and straightforward,  
+> not a collection of support files for every possible plugin or tool.  
 > Please keep this philosophy in mind when contributing.
 
 ### 4.1 Plugin Support (for Neovim/Vim)
@@ -139,8 +139,9 @@ If the plugin does not already have a highlight group file under [lua/zitchdog/g
 1. Follow the structure of an existing file, such as `telescope.lua` or `gitsigns.lua`.
 2. Match the naming and file conventions already used in that folder (flatcase: lowercase, no space or special chars).
 
-<<<<<<< HEAD
-New ports for other applications and tools go under [zitchdog/extras](https://github.com/theamallalgi/zitchdog/tree/main/extras). Before adding a new integration, check whether support already exists. Existing integrations may need updating rather than creating a new one.
+New ports for other applications and tools go under [zitchdog/extras](https://github.com/theamallalgi/zitchdog/tree/main/extras).  
+Before adding a new integration, check whether support already exists.  
+Existing integrations may need updating rather than creating a new one.
 
 #### The Color Palette
 
@@ -150,44 +151,45 @@ Refer to the [README.md](https://github.com/theamallalgi/zitchdog/blob/main/READ
 
 Follow these guidelines when adding support for a new application:
 
-1. **All variants:** All available color variants must be implemented, currently `Grape` and `Pine`.
+1. **All variants:** All available color variants must be implemented, currently `Grape` and `Pine`.  
    Partial implementations will not be accepted as new feature contributions.
-2. **File naming convention:** Theme files must follow the `zitchdog-<variant>.<ext>` naming convention.
+2. **File naming convention:** Theme files must follow the `zitchdog-<variant>.<ext>` naming convention.  
    For example, `zitchdog-pine.toml` or `zitchdog-grape.toml` (all lowercase).
-3. **README:** Every integration must include a `README.md` containing installation and configuration instructions.
-   This is mandatory. Screenshots and other images are not allowed.
+3. **README:** Every integration must include a `README.md` containing installation and configuration instructions.  
+   This is mandatory. Screenshots and other images are not allowed.  
    The README must document the installation steps, and any application-specific configuration required to use the theme.
 
 **Pull request title:** Keep it simple and follow this convention:
 
-```text
+```sh
 feat(extras): add <application> theme support
-```
 
-For example: `feat(extras): add alacritty theme support`
+# for example:
+feat(extras): add alacritty theme support
+```
 
 #### Updating Existing Integrations
 
 Existing integrations may be updated independently of the all-variants requirement above.
 
-Contributions addressing outdated configurations, compatibility issues, broken themes, or missing variants are welcome. There is no requirement to implement every variant when submitting a fix for an existing integration. However, any changes must maintain consistency with the official Zitchdog palettes and existing project conventions.
+Contributions addressing outdated configurations, compatibility issues, broken themes, or missing variants are welcome.  
+There is no requirement to implement every variant when submitting a fix for an existing integration.  
+However, any changes must maintain consistency with the official Zitchdog palettes and existing project conventions.
 
 **Pull request title:** Keep it simple and follow this convention:
 
-```text
+```sh
 fix(extras/<application>): <description>
-```
 
-For example: `fix(extras/tmux): add status bar support`
-=======
+# for example:
+fix(extras/tmux): add status bar support
+```
 
 ### 4.2 Extras and Ports
 
-> > > > > > > a675264 (docs: simplify documentation for contributors)
-
-New integrations for other applications and tools belong under [zitchdog/extras/](https://github.com/theamallalgi/zitchdog/tree/main/extras).
-Before adding a new integration, check whether support already exists.
-Existing integrations may need updating rather than creating something new.
+New integrations for other applications and tools belong under [zitchdog/extras/](https://github.com/theamallalgi/zitchdog/tree/main/extras).  
+Before adding a new integration, check whether support already exists.  
+Existing integrations may need updating rather than creating something new.  
 
 #### 4.2.1 Color Palette
 
@@ -197,15 +199,15 @@ Refer to the [extras/colors/](https://github.com/theamallalgi/zitchdog/tree/main
 
 All new integrations must follow these requirements:
 
-1. All available color variants must be implemented, currently `Grape` and `Pine`.
+1. All available color variants must be implemented, currently `Grape` and `Pine`.  
    Partial implementations will not be accepted as new feature contributions.
-2. File naming: Theme files must follow the `zitchdog-<variant>.<ext>` naming convention, all lower case.
+2. File naming: Theme files must follow the `zitchdog-<variant>.<ext>` naming convention, all lower case.  
    ```sh
    # for example:
    touch zitchdog-grape.toml # for alacritty
    touch zitchdog-pine.conf # for kitty
    ```
-3. README: Every integration must include a `README.md` containing installation
+3. README: Every integration must include a `README.md` containing installation  
    and configuration instructions. This is mandatory.
 
    The README must document:
@@ -217,33 +219,27 @@ All new integrations must follow these requirements:
 
 **Pull Request title:**
 
-```text
+```sh
 feat(extras): add <application> theme support
-```
 
-Example:
-
-```text
+# for example:
 feat(extras): add alacritty theme support
 ```
 
 #### 4.2.3 Updating Existing Integrations
 
-Existing integrations may be updated independently of the all-variants requirement above.
+Existing integrations may be updated independently of the all-variants requirement above.  
 Contributions addressing outdated configurations, compatibility issues, broken themes, or missing variants are welcome.
 
-Unlike new integrations, fixes do not need to implement every available variant.
+Unlike new integrations, fixes do not need to implement every available variant.  
 However, all changes must remain consistent with the official [palettes](#421-color-palette) and existing project conventions.
 
 **Pull Request title:**
 
-```text
+```sh
 fix(extras/<application>): <description>
-```
 
-Example:
-
-```text
+# for example:
 fix(extras/tmux): add status bar support
 ```
 
@@ -251,7 +247,7 @@ fix(extras/tmux): add status bar support
 
 > Properly test your changes before pushing them.
 
-Since Zitchdog is a colorscheme, testing involves visually verifying your changes
+Since Zitchdog is a colorscheme, testing involves visually verifying your changes  
 and using the test scripts provided in the [tests/](https://github.com/theamallalgi/zitchdog/tree/main/tests) folder. Instructions are provided within the files.
 
 ### 5.1 Manual Testing
@@ -280,7 +276,7 @@ It checks:
 A local pre-push hook mirrors part of the CI checks before code leaves your machine.
 
 1. First, it runs `stylua --check lua/`.
-2. If formatting issues are found, automatically runs `stylua lua/`,
+2. If formatting issues are found, automatically runs `stylua lua/`,  
    prints the diff stat, and blocks the push so you can review and re-commit.
 3. Runs `./scripts/verify-noop.sh` to confirm no-op behavior is preserved.
 4. Only allows the push if all checks pass.
@@ -320,7 +316,7 @@ When opening a Pull Request:
 Suggestions are always welcome. Help me out!
 
 > [!NOTE]
-> Keep it simple. Explain the problem, suggest a solution if you have one, and let me figure out the rest.
+> Keep it simple. Explain the problem, suggest a solution if you have one, and let me figure out the rest.  
 > And make sure to read [Section 4: Code and Project Guidelines](#4-code-and-project-guidelines) before making any changes.
 
 > Hoc est totum, amici!
