@@ -43,6 +43,14 @@ end
 -- INFO: a user-supplied color can't be interpreted as a second command.
 ---@param groups ZitchdogHighlights
 function core.applyHighlights(groups)
+	local function resolve(value, fallback)
+		if value == nil then
+			return fallback
+		end
+
+		return value
+	end
+
 	for group, styles in pairs(groups) do
 		if styles.link then
 			vim.api.nvim_set_hl(0, group, { link = styles.link })
@@ -53,12 +61,12 @@ function core.applyHighlights(groups)
 				fg = styles.fg,
 				bg = styles.bg,
 				sp = styles.sp,
-				bold = styles.bold or attrs.bold,
-				italic = styles.italic or attrs.italic,
-				underline = styles.underline or attrs.underline,
-				undercurl = styles.undercurl or attrs.undercurl,
-				strikethrough = styles.strikethrough or attrs.strikethrough,
-				reverse = styles.reverse or attrs.reverse,
+				bold = resolve(styles.bold, attrs.bold),
+				italic = resolve(styles.italic, attrs.italic),
+				underline = resolve(styles.underline, attrs.underline),
+				undercurl = resolve(styles.undercurl, attrs.undercurl),
+				strikethrough = resolve(styles.strikethrough, attrs.strikethrough),
+				reverse = resolve(styles.reverse, attrs.reverse),
 				standout = styles.standout,
 				nocombine = styles.nocombine,
 				blend = styles.blend,
