@@ -61,7 +61,6 @@ function M.create(palette, zitch_pattern, config)
 		Whitespace = { fg = palette.gray },
 		NonText = { fg = palette.gray },
 		Conceal = { fg = palette.gray },
-		Error = { fg = palette.red },
 		FloatBorder = { fg = palette.magenta },
 		FloatTitle = { fg = palette.purple, bg = palette.amethyst },
 		Float = { fg = palette.magenta },

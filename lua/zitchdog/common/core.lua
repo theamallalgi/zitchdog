@@ -44,22 +44,26 @@ end
 ---@param groups ZitchdogHighlights
 function core.applyHighlights(groups)
 	for group, styles in pairs(groups) do
-		local attrs = guiToAttrs(styles.gui)
+		if styles.link then
+			vim.api.nvim_set_hl(0, group, { link = styles.link })
+		else
+			local attrs = guiToAttrs(styles.gui)
 
-		vim.api.nvim_set_hl(0, group, {
-			fg = styles.fg,
-			bg = styles.bg,
-			sp = styles.sp,
-			bold = styles.bold or attrs.bold,
-			italic = styles.italic or attrs.italic,
-			underline = styles.underline or attrs.underline,
-			undercurl = styles.undercurl or attrs.undercurl,
-			strikethrough = styles.strikethrough or attrs.strikethrough,
-			reverse = styles.reverse or attrs.reverse,
-			standout = styles.standout,
-			nocombine = styles.nocombine,
-			blend = styles.blend,
-		})
+			vim.api.nvim_set_hl(0, group, {
+				fg = styles.fg,
+				bg = styles.bg,
+				sp = styles.sp,
+				bold = styles.bold or attrs.bold,
+				italic = styles.italic or attrs.italic,
+				underline = styles.underline or attrs.underline,
+				undercurl = styles.undercurl or attrs.undercurl,
+				strikethrough = styles.strikethrough or attrs.strikethrough,
+				reverse = styles.reverse or attrs.reverse,
+				standout = styles.standout,
+				nocombine = styles.nocombine,
+				blend = styles.blend,
+			})
+		end
 	end
 end
 
@@ -188,8 +192,8 @@ function core.createTheme(palette, config)
 	vim.g.terminal_color_5 = palette.purple
 	vim.g.terminal_color_13 = palette.purple
 
-	vim.g.terminal_color_6 = palette.blue
-	vim.g.terminal_color_14 = palette.blue
+	vim.g.terminal_color_6 = palette.cyan
+	vim.g.terminal_color_14 = palette.cyan
 
 	vim.g.terminal_color_7 = palette.white
 	vim.g.terminal_color_15 = palette.white
