@@ -9,7 +9,19 @@ local M = {}
 ---@param config ZitchdogConfig
 ---@param groups ZitchdogHighlights
 local function collect(dir, prefix, palette, zitch_pattern, config, groups)
+	local entries = {}
+
 	for name, kind in vim.fs.dir(dir) do
+		table.insert(entries, { name = name, kind = kind })
+	end
+
+	table.sort(entries, function(a, b)
+		return a.name < b.name
+	end)
+
+	for _, entry in ipairs(entries) do
+		local name, kind = entry.name, entry.kind
+
 		if kind == "directory" then
 			collect(dir .. "/" .. name, prefix .. name .. ".", palette, zitch_pattern, config, groups)
 		elseif kind == "file" and name:sub(-4) == ".lua" and name ~= "init.lua" then
