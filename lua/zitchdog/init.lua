@@ -31,5 +31,3 @@ function M.load(opts)
 end
 
 return M
-
-

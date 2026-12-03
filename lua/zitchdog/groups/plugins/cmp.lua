@@ -14,7 +14,7 @@ function M.create(palette, zitch_pattern, config)
 		CmpItemAbbr = { bg = "NONE", fg = palette.magenta },
 		CmpItemAbbrMatch = { bg = "NONE", fg = palette.green, bold = true },
 		CmpItemAbbrMatchFuzzy = { bg = "NONE", fg = palette.orange },
-    -- custom groups
+		-- custom groups
 		CmpNormal = { bg = bg, fg = palette.magenta },
 		CmpBorder = { bg = bg, fg = palette.magenta },
 		CmpCursorLine = {
