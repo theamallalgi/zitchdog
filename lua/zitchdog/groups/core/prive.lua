@@ -13,6 +13,7 @@ function M.create(palette, zitch_pattern, config)
 		RunnerError = { bg = palette.maroon, fg = palette.red },
 		RunnerWarn = { bg = palette.umber, fg = palette.yellow },
 		RunnerHint = { bg = palette.indigo, fg = palette.blue },
+		TrailingSpace = { fg = palette.slate, bg = palette.amethyst },
 	}
 
 	if config.clean_mode then
