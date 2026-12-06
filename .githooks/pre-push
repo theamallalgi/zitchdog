@@ -3,15 +3,17 @@
 set -e
 
 echo '------'
+paths=(lua scripts colors tests)
+
 echo "Checking formatting..."
-if ! stylua --check lua/; then
-	echo "Formatting issues found, auto-fixing..."
-	stylua lua/
-	echo "------"
-	echo "Files were reformatted."
-	echo "Review the changes, then commit and push again."
-	git diff --stat lua/
-	exit 1
+if ! stylua --check "${paths[@]}"; then
+  echo "Formatting issues found, auto-fixing..."
+  stylua "${paths[@]}"
+  echo "------"
+  echo "Files were reformatted."
+  echo "Review the changes, then commit and push again."
+  git diff --stat "${paths[@]}"
+  exit 1
 fi
 
 echo "Running verify-noop..."
