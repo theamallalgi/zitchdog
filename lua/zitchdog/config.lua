@@ -5,10 +5,11 @@ local M = {}
 ---| "pine"
 
 ---@class ZitchdogConfig
----@field variant "grape"|"pine" the default colorscheme variant
+---@field variant ZitchdogVariant the default colorscheme variant
 ---@field transparent_bg boolean
----@field variant ZitchdogVariant
+---@field disable_cursorline boolean
 ---@field italic_comments boolean
+---@field clean_mode boolean
 ---@field fg string?
 ---@field bg string?
 ---@field colors table<string, string>
