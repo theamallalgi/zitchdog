@@ -15,8 +15,8 @@ jobs:
         uses: JohnnyMorganz/stylua-action@v4
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-          version: latest
-          args: --check lua/
+          version: v2.5.2
+          args: --check lua/ scripts/ colors/ tests/
 
       - name: Install luacheck
         run: sudo apt-get install -y luarocks && sudo luarocks install luacheck
@@ -24,3 +24,22 @@ jobs:
       - name: Run luacheck
         run: luacheck lua/ --globals vim
 
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: rhysd/action-setup-vim@v1
+        with:
+          neovim: true
+          version: stable
+
+      - name: Unit tests
+        run: ./scripts/test
+
+      - name: Load both variants
+        run: |
+          for v in grape pine; do
+            nvim --headless --clean -u scripts/minimal_init.lua \
+              -c "try | colorscheme zitchdog-$v | catch | cquit | endtry" -c 'qa!'
+          done
