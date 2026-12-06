@@ -2,24 +2,19 @@
 
 set -euo pipefail
 
+# shellcheck source=scripts/visual-capture.sh
+source "$(dirname "$0")/visual-capture.sh"
+
 FIXTURE="$1"
 TRIGGER="${2:-}"
 NAME=$(basename "$FIXTURE")
 if [[ -n "$TRIGGER" ]]; then
-	NAME="${NAME}.${TRIGGER}"
+  NAME="${NAME}.${TRIGGER}"
 fi
 
-SESSION="zitchdog-snap-$$"
 OUT_DIR="tests/snapshots"
 mkdir -p "$OUT_DIR"
 
-tmux new-session -d -s "$SESSION" -x 120 -y 40 \
-	"ZITCHDOG_TRIGGER=$TRIGGER nvim --clean -u scripts/visual_init.lua '$FIXTURE'"
-
-sleep 1.2
-
-tmux capture-pane -t "$SESSION" -e -p > "$OUT_DIR/${NAME}.snap"
-
-tmux kill-session -t "$SESSION"
+captureScreen "$FIXTURE" "$TRIGGER" "$OUT_DIR/${NAME}.snap"
 
 echo "Captured: $OUT_DIR/${NAME}.snap"

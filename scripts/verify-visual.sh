@@ -2,30 +2,39 @@
 
 set -euo pipefail
 
+# shellcheck source=scripts/visual-capture.sh
+source "$(dirname "$0")/visual-capture.sh"
+
 RED='\033[0;31m'
 GREEN='\033[0;32m'
 RESET='\033[0m'
 
 fail=0
-for f in tests/fixtures/*; do
-	name=$(basename "$f")
-	baseline="tests/snapshots/${name}.snap"
-	tmp=$(mktemp)
+for baseline in tests/snapshots/*.snap; do
+  name=$(basename "$baseline" .snap)
 
-	SESSION="zitchdog-snap-$$"
-	tmux new-session -d -s "$SESSION" -x 120 -y 40 "nvim --clean -u scripts/visual_init.lua '$f'"
-	sleep 1.2
-	tmux capture-pane -t "$SESSION" -e -p >"$tmp"
-	tmux kill-session -t "$SESSION"
+  # Snapshot names are <fixture>[.<trigger>]. A fixture file with that exact
+  # name wins, otherwise the last suffix is the trigger.
+  if [[ -f "tests/fixtures/$name" ]]; then
+    fixture="tests/fixtures/$name"
+    trigger=""
+  else
+    fixture="tests/fixtures/${name%.*}"
+    trigger="${name##*.}"
+  fi
 
-	if diff -q "$baseline" "$tmp" >/dev/null; then
-		echo -e "[${name}] ${GREEN}MATCH${RESET}"
-	else
-		echo -e "[${name}] ${RED}CHANGED${RESET}"
-		diff "$baseline" "$tmp" || true
-		fail=1
-	fi
-	rm -f "$tmp"
+  tmp=$(mktemp)
+  if ! captureScreen "$fixture" "$trigger" "$tmp"; then
+    echo -e "[${name}] ${RED}CAPTURE FAILED${RESET}"
+    fail=1
+  elif diff -q "$baseline" "$tmp" >/dev/null; then
+    echo -e "[${name}] ${GREEN}MATCH${RESET}"
+  else
+    echo -e "[${name}] ${RED}CHANGED${RESET}"
+    diff "$baseline" "$tmp" || true
+    fail=1
+  fi
+  rm -f "$tmp"
 done
 
 exit $fail
