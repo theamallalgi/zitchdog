@@ -1,2 +1,2 @@
--- colors/zitchdog-grape.lua
+-- colors/zitchdog-pine.lua
 require("zitchdog").load({ variant = "pine" })
