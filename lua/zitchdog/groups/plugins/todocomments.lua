@@ -1,6 +1,6 @@
 local M = {}
 
-M.url = "https://github.com/goolord/alpha-nvim"
+M.url = "https://github.com/folke/todo-comments.nvim"
 
 ---@param palette ZitchdogPalette
 ---@param zitch_pattern ZitchdogHighlights
