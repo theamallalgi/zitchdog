@@ -11,7 +11,7 @@ Thank you for considering contributing to **Zitchdog**. Bug fixes, plugin suppor
 5. Commit using [Conventional Commits](#22-commit-messages).
 6. Push your branch and open a Pull Request.
 
-**Tools:** Neovim, [stylua](https://github.com/JohnnyMorganz/StyLua), [luacheck](https://github.com/lunarmodules/luacheck), and `tmux` (visual snapshots only).
+**Tools:** Neovim, [stylua](https://github.com/JohnnyMorganz/StyLua), [luacheck](https://github.com/lunarmodules/luacheck), and `tmux` and `rg` (visual snapshots only).
 
 > [!TIP]
 > If you are unsure whether an idea fits the project, [open an issue](https://github.com/theamallalgi/zitchdog/issues/new/choose) first and discuss it before implementing it.
@@ -195,10 +195,12 @@ Fixes for outdated configs, compatibility issues, broken themes, or missing vari
 ### 5.1 Commands
 
 ```sh
-stylua lua/ && luacheck lua/ --globals vim   # format and lint (same as CI)
-./scripts/verify-noop.sh [base-branch]       # dump groups per variant and diff against main
-./scripts/verify-visual.sh                   # re-render tests/fixtures and diff against tests/snapshots
-./scripts/snapshot.sh tests/fixtures/sample.lua   # re-capture one snapshot
+stylua lua/ scripts/ colors/ tests/ && luacheck lua/ --globals vim # format and lint (same as CI)
+./scripts/test                                                     # unit tests (needs Neovim 0.9 or newer)
+./scripts/verify-noop.sh [base-branch]                             # dump groups per variant and diff against main
+./scripts/visual-setup.sh                                          # once per machine, installs the snapshot plugins
+./scripts/verify-visual.sh                                         # re-render tests/fixtures and diff against tests/snapshots
+./scripts/snapshot.sh tests/fixtures/sample.lua                    # re-capture one snapshot
 ```
 
 ### 5.2 What to Check
@@ -206,14 +208,32 @@ stylua lua/ && luacheck lua/ --globals vim   # format and lint (same as CI)
 - Load both variants: `nvim --clean -u scripts/minimal_init.lua`, then `:colorscheme zitchdog-pine`.
 - Confirm new or changed groups render correctly in the real plugin or UI element.
 - **Pure refactors** must report `IDENTICAL` from `verify-noop.sh` for every variant.
-- **Intentional color changes** report `DIFFERS`. That is expected. Paste the diff into your PR, and update the affected snapshots with `snapshot.sh`.
+- **Intentional color changes** report `DIFFERS`. That is expected. Paste the diff into your PR, and re-capture the affected snapshots ([5.3](#53-visual-snapshots)).
 - For `extras/`, confirm the theme applies in the target application.
 
-### 5.3 CI and Pre-push Hook
+### 5.3 Visual Snapshots
 
-CI runs on every push to `main` and every Pull Request: `stylua --check lua/` and `luacheck lua/ --globals vim`. A Pull Request will not merge if either fails.
+`tests/snapshots` holds a terminal screen capture for each fixture in `tests/fixtures`, rendered with the grape variant. The plugins they need are installed into `~/.cache/zitchdog-visual` and pinned by `tests/lazy-lock.json`, so your own Neovim config is never touched.
 
-The pre-push hook (`.githooks/pre-push`) runs `stylua`, auto-fixes formatting and blocks the push so you can re-commit, then runs `verify-noop.sh`.
+```sh
+./scripts/visual-setup.sh    # once per machine, needs git, tmux, rg and network access
+./scripts/verify-visual.sh   # takes about 15 seconds, every snapshot must report MATCH
+```
+
+Snapshots are named `<fixture>[.<trigger>].snap`. A trigger opens a popup before the capture (`telescope`, `noice`):
+
+```sh
+./scripts/snapshot.sh tests/fixtures/sample.lua
+./scripts/snapshot.sh tests/fixtures/sample.md noice
+```
+
+Intentional color changes make `verify-visual.sh` report `CHANGED`. Re-capture the affected snapshots and read the diff before committing them. To start from a clean cache, delete `~/.cache/zitchdog-visual` and run `visual-setup.sh` again.
+
+### 5.4 CI and Pre-push Hook
+
+CI runs on every push to `main` and every Pull Request: `stylua --check` on `lua/ scripts/ colors/ tests/`, `luacheck lua/ --globals vim`, `./scripts/test`, and a headless load of both variants. A Pull Request will not merge if any of them fails. The visual snapshots are not part of CI.
+
+The pre-push hook (`.githooks/pre-push`) runs `stylua` over `lua/ scripts/ colors/ tests/`, auto-fixes formatting and blocks the push so you can re-commit, then runs `verify-noop.sh`. It does not run the visual snapshots.
 
 > [!WARNING]
 > `verify-noop.sh` fails on any intentional color change. For deliberate visual edits, push with `git push --no-verify`.
