@@ -29,11 +29,7 @@ return function(variant, outpath)
 		table.insert(lines, string.format("%s { %s }", name, table.concat(parts, ", ")))
 	end
 
-	local f = io.open(outpath, "w")
----@diagnostic disable-next-line: need-check-nil
-	f:write(table.concat(lines, "\n"))
----@diagnostic disable-next-line: need-check-nil
-	f:write("\n")
----@diagnostic disable-next-line: need-check-nil
+	local f = assert(io.open(outpath, "w"))
+	f:write(table.concat(lines, "\n"), "\n")
 	f:close()
 end
