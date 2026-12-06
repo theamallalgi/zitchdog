@@ -138,7 +138,7 @@ endif]]
 
 for _, variant in ipairs(variants) do
 	require("zitchdog").load({ variant = variant })
-	-- state.lua, not config.options: init.lua rebinds its local `config`, so options stays stale
+	-- state.lua holds the resolved palette (variant + overrides) and config of the last load
 	local palette, config = require("zitchdog.state").get()
 
 	local lines = {
