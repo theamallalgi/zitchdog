@@ -45,74 +45,28 @@ a minimal, purple-based colorscheme designed to be soothing on the eyes. zitchdo
 
 <!-- plugins:start -->
 
-| Plugin                                                                                | Source                                                             |
-| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| [aerial.nvim](https://github.com/stevearc/aerial.nvim)                                | [`aerial`](lua/zitchdog/groups/aerial.lua)                         |
-| [ale](https://github.com/dense-analysis/ale)                                          | [`ale`](lua/zitchdog/groups/ale.lua)                               |
-| [alpha-nvim](https://github.com/goolord/alpha-nvim)                                   | [`alpha`](lua/zitchdog/groups/alpha.lua)                           |
-| [barbar.nvim](https://github.com/romgrk/barbar.nvim)                                  | [`barbar`](lua/zitchdog/groups/barbar.lua)                         |
-| [blink.cmp](https://github.com/Saghen/blink.cmp)                                      | [`blink`](lua/zitchdog/groups/blink.lua)                           |
-| [bufferline.nvim](https://github.com/akinsho/bufferline.nvim)                         | [`bufferline`](lua/zitchdog/groups/bufferline.lua)                 |
-| [nvim-cmp](https://github.com/hrsh7th/nvim-cmp)                                       | [`cmp`](lua/zitchdog/groups/cmp.lua)                               |
-| [codeium.nvim](https://github.com/Exafunction/codeium.nvim)                           | [`codeium`](lua/zitchdog/groups/codeium.lua)                       |
-| [copilot.lua](https://github.com/zbirenbaum/copilot.lua)                              | [`copilot`](lua/zitchdog/groups/copilot.lua)                       |
-| [nvim-dap](https://github.com/mfussenegger/nvim-dap)                                  | [`dap`](lua/zitchdog/groups/dap.lua)                               |
-| [dashboard-nvim](https://github.com/nvimdev/dashboard-nvim)                           | [`dashboard`](lua/zitchdog/groups/dashboard.lua)                   |
-| [flash.nvim](https://github.com/folke/flash.nvim)                                     | [`flash`](lua/zitchdog/groups/flash.lua)                           |
-| [fzf-lua](https://github.com/ibhagwan/fzf-lua)                                        | [`fzf`](lua/zitchdog/groups/fzf.lua)                               |
-| [vim-gitgutter](https://github.com/airblade/vim-gitgutter)                            | [`gitgutter`](lua/zitchdog/groups/gitgutter.lua)                   |
-| [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim)                           | [`gitsigns`](lua/zitchdog/groups/gitsigns.lua)                     |
-| [glyph-palette.vim](https://github.com/lambdalisue/glyph-palette.vim)                 | [`glyph-palette`](lua/zitchdog/groups/glyph-palette.lua)           |
-| [grug-far.nvim](https://github.com/MagicDuck/grug-far.nvim)                           | [`grug-far`](lua/zitchdog/groups/grug-far.lua)                     |
-| [headlines.nvim](https://github.com/lukas-reineke/headlines.nvim)                     | [`headlines`](lua/zitchdog/groups/headlines.lua)                   |
-| [hop.nvim](https://github.com/phaazon/hop.nvim)                                       | [`hop`](lua/zitchdog/groups/hop.lua)                               |
-| [vim-illuminate](https://github.com/RRethy/vim-illuminate)                            | [`illuminate`](lua/zitchdog/groups/illuminate.lua)                 |
-| [indent-blankline.nvim](https://github.com/lukas-reineke/indent-blankline.nvim)       | [`indent-blankline`](lua/zitchdog/groups/indent-blankline.lua)     |
-| [indentmini.nvim](https://github.com/nvimdev/indentmini.nvim)                         | [`indentmini`](lua/zitchdog/groups/indentmini.lua)                 |
-| [lazy.nvim](https://github.com/folke/lazy.nvim)                                       | [`lazy`](lua/zitchdog/groups/lazy.lua)                             |
-| [leap.nvim](https://github.com/ggandor/leap.nvim)                                     | [`leap`](lua/zitchdog/groups/leap.lua)                             |
-| [lspsaga.nvim](https://github.com/glepnir/lspsaga.nvim)                               | [`lspsaga`](lua/zitchdog/groups/lspsaga.lua)                       |
-| [mini.animate](https://github.com/echasnovski/mini.animate)                           | [`mini_animate`](lua/zitchdog/groups/mini_animate.lua)             |
-| [mini.clue](https://github.com/echasnovski/mini.clue)                                 | [`mini_clue`](lua/zitchdog/groups/mini_clue.lua)                   |
-| [mini.completion](https://github.com/echasnovski/mini.completion)                     | [`mini_completion`](lua/zitchdog/groups/mini_completion.lua)       |
-| [mini.cursorword](https://github.com/echasnovski/mini.cursorword)                     | [`mini_cursorword`](lua/zitchdog/groups/mini_cursorword.lua)       |
-| [mini.deps](https://github.com/echasnovski/mini.deps)                                 | [`mini_deps`](lua/zitchdog/groups/mini_deps.lua)                   |
-| [mini.diff](https://github.com/echasnovski/mini.diff)                                 | [`mini_diff`](lua/zitchdog/groups/mini_diff.lua)                   |
-| [mini.files](https://github.com/echasnovski/mini.files)                               | [`mini_files`](lua/zitchdog/groups/mini_files.lua)                 |
-| [mini.hipatterns](https://github.com/echasnovski/mini.hipatterns)                     | [`mini_hipatterns`](lua/zitchdog/groups/mini_hipatterns.lua)       |
-| [mini.icons](https://github.com/echasnovski/mini.icons)                               | [`mini_icons`](lua/zitchdog/groups/mini_icons.lua)                 |
-| [mini.indentscope](https://github.com/echasnovski/mini.indentscope)                   | [`mini_indentscope`](lua/zitchdog/groups/mini_indentscope.lua)     |
-| [mini.jump](https://github.com/echasnovski/mini.jump)                                 | [`mini_jump`](lua/zitchdog/groups/mini_jump.lua)                   |
-| [mini.map](https://github.com/echasnovski/mini.map)                                   | [`mini_map`](lua/zitchdog/groups/mini_map.lua)                     |
-| [mini.notify](https://github.com/echasnovski/mini.notify)                             | [`mini_notify`](lua/zitchdog/groups/mini_notify.lua)               |
-| [mini.operators](https://github.com/echasnovski/mini.operators)                       | [`mini_operators`](lua/zitchdog/groups/mini_operators.lua)         |
-| [mini.pick](https://github.com/echasnovski/mini.pick)                                 | [`mini_pick`](lua/zitchdog/groups/mini_pick.lua)                   |
-| [mini.starter](https://github.com/echasnovski/mini.starter)                           | [`mini_starter`](lua/zitchdog/groups/mini_starter.lua)             |
-| [mini.statusline](https://github.com/echasnovski/mini.statusline)                     | [`mini_statusline`](lua/zitchdog/groups/mini_statusline.lua)       |
-| [mini.surround](https://github.com/echasnovski/mini.surround)                         | [`mini_surround`](lua/zitchdog/groups/mini_surround.lua)           |
-| [mini.tabline](https://github.com/echasnovski/mini.tabline)                           | [`mini_tabline`](lua/zitchdog/groups/mini_tabline.lua)             |
-| [mini.test](https://github.com/echasnovski/mini.test)                                 | [`mini_test`](lua/zitchdog/groups/mini_test.lua)                   |
-| [mini.trailspace](https://github.com/echasnovski/mini.trailspace)                     | [`mini_trailspace`](lua/zitchdog/groups/mini_trailspace.lua)       |
-| [nvim-navic](https://github.com/SmiteshP/nvim-navic)                                  | [`navic`](lua/zitchdog/groups/navic.lua)                           |
-| [neo-tree.nvim](https://github.com/nvim-neo-tree/neo-tree.nvim)                       | [`neo-tree`](lua/zitchdog/groups/neo-tree.lua)                     |
-| [neogit](https://github.com/TimUntersberger/neogit)                                   | [`neogit`](lua/zitchdog/groups/neogit.lua)                         |
-| [neotest](https://github.com/nvim-neotest/neotest)                                    | [`neotest`](lua/zitchdog/groups/neotest.lua)                       |
-| [noice.nvim](https://github.com/folke/noice.nvim)                                     | [`noice`](lua/zitchdog/groups/noice.lua)                           |
-| [nvim-notify](https://github.com/rcarriga/nvim-notify)                                | [`notify`](lua/zitchdog/groups/notify.lua)                         |
-| [nvim-tree.lua](https://github.com/kyazdani42/nvim-tree.lua)                          | [`nvim-tree`](lua/zitchdog/groups/nvim-tree.lua)                   |
-| [octo.nvim](https://github.com/pwntester/octo.nvim)                                   | [`octo`](lua/zitchdog/groups/octo.lua)                             |
-| [rainbow-delimiters.nvim](https://github.com/HiPhish/rainbow-delimiters.nvim)         | [`rainbow`](lua/zitchdog/groups/rainbow.lua)                       |
-| [render-markdown.nvim](https://github.com/MeanderingProgrammer/render-markdown.nvim)  | [`render-markdown`](lua/zitchdog/groups/render-markdown.lua)       |
-| [nvim-scrollbar](https://github.com/petertriho/nvim-scrollbar)                        | [`scrollbar`](lua/zitchdog/groups/scrollbar.lua)                   |
-| [snacks.nvim](https://github.com/folke/snacks.nvim)                                   | [`snacks`](lua/zitchdog/groups/snacks.lua)                         |
-| [vim-sneak](https://github.com/justinmk/vim-sneak)                                    | [`sneak`](lua/zitchdog/groups/sneak.lua)                           |
-| [supermaven-nvim](https://github.com/supermaven-inc/supermaven-nvim)                  | [`supermaven`](lua/zitchdog/groups/supermaven.lua)                 |
-| [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim)                    | [`telescope`](lua/zitchdog/groups/telescope.lua)                   |
-| [nvim-treesitter-context](https://github.com/nvim-treesitter/nvim-treesitter-context) | [`treesitter-context`](lua/zitchdog/groups/treesitter-context.lua) |
-| [trouble.nvim](https://github.com/folke/trouble.nvim)                                 | [`trouble`](lua/zitchdog/groups/trouble.lua)                       |
-| [vimwiki](https://github.com/vimwiki/vimwiki)                                         | [`vimwiki`](lua/zitchdog/groups/vimwiki.lua)                       |
-| [which-key.nvim](https://github.com/folke/which-key.nvim)                             | [`which-key`](lua/zitchdog/groups/which-key.lua)                   |
-| [yanky.nvim](https://github.com/gbprod/yanky.nvim)                                    | [`yanky`](lua/zitchdog/groups/yanky.lua)                           |
+| Plugin                                                                                                    | Source                                                               |
+| --------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| [github/copilot.vim](https://github.com/github/copilot.vim)                                               | [`ai`](lua/zitchdog/groups/plugins/ai.lua)                           |
+| [goolord/alpha-nvim](https://github.com/goolord/alpha-nvim)                                               | [`alpha`](lua/zitchdog/groups/plugins/alpha.lua)                     |
+| [saghen/blink.cmp](https://github.com/saghen/blink.cmp)                                                   | [`blinkcmp`](lua/zitchdog/groups/plugins/blinkcmp.lua)               |
+| [akinsho/bufferline.nvim](https://github.com/akinsho/bufferline.nvim)                                     | [`bufferline`](lua/zitchdog/groups/plugins/bufferline.lua)           |
+| [hrsh7th/nvim-cmp](https://github.com/hrsh7th/nvim-cmp)                                                   | [`cmp`](lua/zitchdog/groups/plugins/cmp.lua)                         |
+| [folke/flash.nvim](https://github.com/folke/flash.nvim)                                                   | [`flash`](lua/zitchdog/groups/plugins/flash.lua)                     |
+| [lewis6991/gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim)                                     | [`git`](lua/zitchdog/groups/plugins/git.lua)                         |
+| [lukas-reineke/indent-blankline.nvim](https://github.com/lukas-reineke/indent-blankline.nvim)             | [`indentblankline`](lua/zitchdog/groups/plugins/indentblankline.lua) |
+| [folke/lazy.nvim](https://github.com/folke/lazy.nvim)                                                     | [`lazy`](lua/zitchdog/groups/plugins/lazy.lua)                       |
+| [nvim-lualine/lualine.nvim](https://github.com/nvim-lualine/lualine.nvim)                                 | [`lualine`](lua/zitchdog/groups/plugins/lualine.lua)                 |
+| [nvim-neo-tree/neo-tree.nvim](https://github.com/nvim-neo-tree/neo-tree.nvim)                             | [`neotree`](lua/zitchdog/groups/plugins/neotree.lua)                 |
+| [folke/noice.nvim](https://github.com/folke/noice.nvim)                                                   | [`noice`](lua/zitchdog/groups/plugins/noice.lua)                     |
+| [rcarriga/nvim-notify](https://github.com/rcarriga/nvim-notify)                                           | [`notify`](lua/zitchdog/groups/plugins/notify.lua)                   |
+| [stevearc/oil.nvim](https://github.com/stevearc/oil.nvim)                                                 | [`oil`](lua/zitchdog/groups/plugins/oil.lua)                         |
+| [HiPhish/rainbow-delimiters.nvim](https://github.com/HiPhish/rainbow-delimiters.nvim)                     | [`rainbow`](lua/zitchdog/groups/plugins/rainbow.lua)                 |
+| [meanderingprogrammer/render-markdown.nvim](https://github.com/meanderingprogrammer/render-markdown.nvim) | [`rendermarkdown`](lua/zitchdog/groups/plugins/rendermarkdown.lua)   |
+| [folke/snacks.nvim](https://github.com/folke/snacks.nvim)                                                 | [`snacks`](lua/zitchdog/groups/plugins/snacks.lua)                   |
+| [nvim-telescope/telescope.nvim](https://github.com/nvim-telescope/telescope.nvim)                         | [`telescope`](lua/zitchdog/groups/plugins/telescope.lua)             |
+| [folke/todo-comments.nvim](https://github.com/folke/todo-comments.nvim)                                   | [`todocomments`](lua/zitchdog/groups/plugins/todocomments.lua)       |
+| [mbbill/undotree](https://github.com/mbbill/undotree)                                                     | [`undotree`](lua/zitchdog/groups/plugins/undotree.lua)               |
 
 <!-- plugins:end -->
 
@@ -124,26 +78,17 @@ a minimal, purple-based colorscheme designed to be soothing on the eyes. zitchdo
 
 <!-- extras:start -->
 
-| Tool                                                                                   | Extra                                              |
-| -------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| [Alacritty](https://github.com/alacritty/alacritty)                                    | [extras/alacritty](extras/alacritty)               |
-| [Fish](https://fishshell.com/docs/current/index.html)                                  | [extras/fish](extras/fish)                         |
-| [Fish Themes](https://fishshell.com/docs/current/interactive.html#syntax-highlighting) | [extras/fish_themes](extras/fish_themes)           |
-| [Fzf](https://github.com/junegunn/fzf)                                                 | [extras/fzf](extras/fzf)                           |
-| [Ghostty](https://github.com/ghostty-org/ghostty)                                      | [extras/ghostty](extras/ghostty)                   |
-| [GNOME Terminal](https://gitlab.gnome.org/GNOME/gnome-terminal)                        | [extras/gnome_terminal](extras/gnome_terminal)     |
-| [iTerm](https://iterm2.com/)                                                           | [extras/iterm](extras/iterm)                       |
-| [Kitty](https://sw.kovidgoyal.net/kitty/conf.html)                                     | [extras/kitty](extras/kitty)                       |
-| [Lazygit](https://github.com/jesseduffield/lazygit)                                    | [extras/lazygit](extras/lazygit)                   |
-| [Lua Table](https://www.lua.org)                                                       | [extras/lua](extras/lua)                           |
-| [Sublime Text](https://www.sublimetext.com/docs/themes)                                | [extras/sublime](extras/sublime)                   |
-| [Terminator](https://gnome-terminator.readthedocs.io/en/latest/config.html)            | [extras/terminator](extras/terminator)             |
-| [Termux](https://termux.dev/)                                                          | [extras/termux](extras/termux)                     |
-| [Tmux](https://github.com/tmux/tmux/wiki)                                              | [extras/tmux](extras/tmux)                         |
-| [Vimium](https://vimium.github.io/)                                                    | [extras/vimium](extras/vimium)                     |
-| [WezTerm](https://wezfurlong.org/wezterm/config/files.html)                            | [extras/wezterm](extras/wezterm)                   |
-| [Windows Terminal](https://aka.ms/terminal-documentation)                              | [extras/windows_terminal](extras/windows_terminal) |
-| [Yazi](https://github.com/sxyazi/yazi)                                                 | [extras/yazi](extras/yazi)                         |
+| Tool                                                                                   | Extra                                    |
+| -------------------------------------------------------------------------------------- | ---------------------------------------- |
+| [Alacritty](https://github.com/alacritty/alacritty)                                    | [extras/alacritty](extras/alacritty)     |
+| Color tables (Lua, JSON, CSS)                                                          | [extras/colors](extras/colors)           |
+| [Eza](https://github.com/eza-community/eza)                                            | [extras/eza](extras/eza)                 |
+| [Fish](https://fishshell.com/docs/current/index.html)                                  | [extras/fish](extras/fish)               |
+| [Fish Themes](https://fishshell.com/docs/current/interactive.html#syntax-highlighting) | [extras/fish_themes](extras/fish_themes) |
+| [Fzf](https://github.com/junegunn/fzf)                                                 | [extras/fzf](extras/fzf)                 |
+| [Ghostty](https://github.com/ghostty-org/ghostty)                                      | [extras/ghostty](extras/ghostty)         |
+| [Kitty](https://sw.kovidgoyal.net/kitty/conf.html)                                     | [extras/kitty](extras/kitty)             |
+| [Lazygit](https://github.com/jesseduffield/lazygit)                                    | [extras/lazygit](extras/lazygit)         |
 
 <!-- extras:end -->
 
