@@ -5,8 +5,7 @@ local M = {}
 ---@param config ZitchdogConfig
 ---@return ZitchdogHighlights
 function M.create(palette, zitch_pattern, config)
-	local groups = {
-		-- TODO: replace the hex codes
+	return {
 		RunnerTitle = { fg = palette.partingwhite, bg = palette.partingblue, bold = true },
 		RunnerBorder = { fg = palette.ash, bg = palette.ash },
 		RunnerNormal = { bg = palette.ash, fg = palette.partingwhite },
@@ -15,18 +14,6 @@ function M.create(palette, zitch_pattern, config)
 		RunnerHint = { bg = palette.indigo, fg = palette.blue },
 		TrailingSpace = { fg = palette.slate, bg = palette.amethyst },
 	}
-
-	if config.clean_mode then
-		---@type ZitchdogHighlights
-		local clean = {
-			RunnerTitle = { fg = palette.partingwhite, bg = palette.partingblue, bold = true },
-			RunnerBorder = { fg = palette.ash, bg = palette.ash },
-			RunnerNormal = { bg = palette.ash, fg = palette.partingwhite },
-		}
-		groups = vim.tbl_deep_extend("force", groups, clean)
-	end
-
-	return groups
 end
 
 return M
