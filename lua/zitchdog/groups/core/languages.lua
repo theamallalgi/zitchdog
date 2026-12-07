@@ -37,10 +37,10 @@ function M.create(palette, zitch_pattern, config)
 		htmlSpecialChar = zitch_pattern.Green,
 		htmlLink = zitch_pattern.ForegroundUnderline,
 		htmlBold = zitch_pattern.ForegroundBold,
-		htmlBoldUnderline = { fg = palette.white, gui = "bold,underline" },
-		htmlBoldItalic = { fg = palette.white, gui = "bold,italic" },
-		htmlBoldUnderlineItalic = { fg = palette.white, gui = "bold,italic" },
-		htmlItalic = { fg = palette.white, gui = "italic" },
+		htmlBoldUnderline = { fg = palette.white, bold = true, underline = true },
+		htmlBoldItalic = { fg = palette.white, bold = true, italic = true },
+		htmlBoldUnderlineItalic = { fg = palette.white, bold = true, italic = true },
+		htmlItalic = { fg = palette.white, italic = true },
 
 		-- JAVASCRIPT
 		javaScriptMember = zitch_pattern.Foreground,
@@ -80,9 +80,9 @@ function M.create(palette, zitch_pattern, config)
 		jsonNull = zitch_pattern.Green,
 
 		-- MARKDOWN
-		markdownItalic = { fg = palette.white, gui = "italic" },
+		markdownItalic = { fg = palette.white, italic = true },
 		markdownBold = zitch_pattern.ForegroundBold,
-		markdownBoldItalic = { fg = palette.white, gui = "bold,italic" },
+		markdownBoldItalic = { fg = palette.white, bold = true, italic = true },
 		markdownH1 = zitch_pattern.Orange,
 		markdownH2 = zitch_pattern.Orange,
 		markdownH3 = zitch_pattern.Orange,

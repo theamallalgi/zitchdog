@@ -4,7 +4,6 @@ local core = {}
 ---@field fg string?
 ---@field bg string?
 ---@field sp string?
----@field gui string?
 ---@field bold boolean?
 ---@field italic boolean?
 ---@field underline boolean?
@@ -16,25 +15,7 @@ local core = {}
 ---@field blend integer?
 ---@alias ZitchdogHighlights table<string, ZitchdogHighlight>
 
--- INFO: maps a legacy comma separated `gui` string (e.g. "bold,italic") to boolean attributes
--- INFO: understood by nvim_set_hl, for groups that still use the old `gui = "..."` convention.
----@param gui string?
----@return ZitchdogHighlight
-local function guiToAttrs(gui)
-	if not gui then
-		return {}
-	end
-	return {
-		bold = gui:find("bold") ~= nil or nil,
-		italic = gui:find("italic") ~= nil or nil,
-		underline = gui:find("underline") ~= nil or nil,
-		undercurl = gui:find("undercurl") ~= nil or nil,
-		strikethrough = gui:find("strikethrough") ~= nil or nil,
-		reverse = gui:find("inverse") ~= nil or nil,
-	}
-end
-
--- INFO: applies a table of { GroupName = { fg, bg, sp, gui, bold, italic, ... } }
+-- INFO: applies a table of { GroupName = { fg, bg, sp, bold, italic, ... } }
 -- INFO: via nvim_set_hl instead of building "highlight ..." strings and running
 -- INFO: them through vim.cmd(). This is faster (no string parsing on every
 -- INFO: reload) and safe: color values coming from user config (config.colors,
@@ -43,34 +24,13 @@ end
 -- INFO: a user-supplied color can't be interpreted as a second command.
 ---@param groups ZitchdogHighlights
 function core.applyHighlights(groups)
-	local function resolve(value, fallback)
-		if value == nil then
-			return fallback
-		end
-
-		return value
-	end
+	local setHl = vim.api.nvim_set_hl
 
 	for group, styles in pairs(groups) do
 		if styles.link then
-			vim.api.nvim_set_hl(0, group, { link = styles.link })
+			setHl(0, group, { link = styles.link })
 		else
-			local attrs = guiToAttrs(styles.gui)
-
-			vim.api.nvim_set_hl(0, group, {
-				fg = styles.fg,
-				bg = styles.bg,
-				sp = styles.sp,
-				bold = resolve(styles.bold, attrs.bold),
-				italic = resolve(styles.italic, attrs.italic),
-				underline = resolve(styles.underline, attrs.underline),
-				undercurl = resolve(styles.undercurl, attrs.undercurl),
-				strikethrough = resolve(styles.strikethrough, attrs.strikethrough),
-				reverse = resolve(styles.reverse, attrs.reverse),
-				standout = styles.standout,
-				nocombine = styles.nocombine,
-				blend = styles.blend,
-			})
+			setHl(0, group, styles)
 		end
 	end
 end
@@ -109,43 +69,43 @@ end
 function core.createZitchPattern(palette)
 	return {
 		Foreground = { fg = palette.white },
-		ForegroundBold = { fg = palette.white, gui = "bold" },
+		ForegroundBold = { fg = palette.white, bold = true },
 		ForegroundUnderline = { fg = palette.white, sp = palette.white },
 		Background = { fg = palette.black },
-		BackgroundBold = { fg = palette.black, gui = "bold" },
+		BackgroundBold = { fg = palette.black, bold = true },
 		BackgroundUnderline = { fg = palette.black, sp = palette.black },
 
 		Gray = { fg = palette.gray },
 		Red = { fg = palette.red },
-		RedBold = { fg = palette.red, gui = "bold" },
+		RedBold = { fg = palette.red, bold = true },
 		Green = { fg = palette.green },
-		GreenBold = { fg = palette.green, gui = "bold" },
+		GreenBold = { fg = palette.green, bold = true },
 		Blue = { fg = palette.blue },
-		BlueBold = { fg = palette.blue, gui = "bold" },
+		BlueBold = { fg = palette.blue, bold = true },
 		Purple = { fg = palette.purple },
-		PurpleBold = { fg = palette.purple, gui = "bold" },
+		PurpleBold = { fg = palette.purple, bold = true },
 		PurpleFaded = { fg = palette.mauve },
-		PurpleFadedBold = { fg = palette.mauve, gui = "bold" },
+		PurpleFadedBold = { fg = palette.mauve, bold = true },
 		Orange = { fg = palette.orange },
-		OrangeBold = { fg = palette.orange, gui = "bold" },
+		OrangeBold = { fg = palette.orange, bold = true },
 		Pink = { fg = palette.pink },
-		PinkBold = { fg = palette.pink, gui = "bold" },
+		PinkBold = { fg = palette.pink, bold = true },
 
-		RedSign = { fg = palette.red, bg = palette.black, gui = "inverse" },
-		GreenSign = { fg = palette.green, bg = palette.black, gui = "inverse" },
-		BlueSign = { fg = palette.blue, bg = palette.black, gui = "inverse" },
-		PurpleSign = { fg = palette.purple, bg = palette.black, gui = "inverse" },
-		PurpleFadedSign = { fg = palette.mauve, bg = palette.black, gui = "inverse" },
-		OrangeSign = { fg = palette.orange, bg = palette.black, gui = "inverse" },
-		PinkSign = { fg = palette.pink, bg = palette.black, gui = "inverse" },
+		RedSign = { fg = palette.red, bg = palette.black, reverse = true },
+		GreenSign = { fg = palette.green, bg = palette.black, reverse = true },
+		BlueSign = { fg = palette.blue, bg = palette.black, reverse = true },
+		PurpleSign = { fg = palette.purple, bg = palette.black, reverse = true },
+		PurpleFadedSign = { fg = palette.mauve, bg = palette.black, reverse = true },
+		OrangeSign = { fg = palette.orange, bg = palette.black, reverse = true },
+		PinkSign = { fg = palette.pink, bg = palette.black, reverse = true },
 
-		RedUnderline = { fg = palette.red, gui = "undercurl", sp = palette.red },
-		GreenUnderline = { fg = palette.green, gui = "undercurl", sp = palette.green },
-		BlueUnderline = { fg = palette.blue, gui = "undercurl", sp = palette.blue },
-		PurpleUnderline = { fg = palette.purple, gui = "undercurl", sp = palette.purple },
-		PurpleFadedUnderline = { fg = palette.mauve, gui = "undercurl", sp = palette.mauve },
-		OrangeUnderline = { fg = palette.orange, gui = "undercurl", sp = palette.orange },
-		PinkUnderline = { fg = palette.pink, gui = "undercurl", sp = palette.pink },
+		RedUnderline = { fg = palette.red, undercurl = true, sp = palette.red },
+		GreenUnderline = { fg = palette.green, undercurl = true, sp = palette.green },
+		BlueUnderline = { fg = palette.blue, undercurl = true, sp = palette.blue },
+		PurpleUnderline = { fg = palette.purple, undercurl = true, sp = palette.purple },
+		PurpleFadedUnderline = { fg = palette.mauve, undercurl = true, sp = palette.mauve },
+		OrangeUnderline = { fg = palette.orange, undercurl = true, sp = palette.orange },
+		PinkUnderline = { fg = palette.pink, undercurl = true, sp = palette.pink },
 	}
 end
 

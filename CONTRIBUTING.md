@@ -144,7 +144,7 @@ return M
 
 **Highlight attributes**
 
-`fg`, `bg`, `sp`, `bold`, `italic`, `underline`, `undercurl`, `strikethrough`, `reverse`, `standout`, `nocombine`, `blend`, `link`. The legacy `gui = "bold"` string is also accepted, and `zitch_pattern` holds ready-made presets (`Red`, `PurpleBold`, `Gray`, ...).
+`fg`, `bg`, `sp`, `bold`, `italic`, `underline`, `undercurl`, `strikethrough`, `reverse`, `standout`, `nocombine`, `blend`, `link`. `zitch_pattern` holds ready-made presets (`Red`, `PurpleBold`, `Gray`, ...).
 
 > [!NOTE]
 > `link = "OtherGroup"` makes the group an alias of another one, and every other attribute on that group is ignored. The Vim port gets it as `highlight! link`.

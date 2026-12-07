@@ -11,7 +11,7 @@ function M.create(palette, zitch_pattern, config)
 	local groups = {
 		BlinkCmpMenu = { fg = palette.magenta, bg = bg },
 		BlinkCmpMenuBorder = { bg = bg, fg = palette.slate },
-		BlinkCmpMenuSelection = { bg = palette.amethyst, gui = "bold" },
+		BlinkCmpMenuSelection = { bg = palette.amethyst, bold = true },
 		BlinkCmpScrollBarThumb = { bg = palette.slate },
 		BlinkCmpScrollBarGutter = { bg = bg },
 		BlinkCmpLabel = { bg = "NONE", fg = palette.magenta },

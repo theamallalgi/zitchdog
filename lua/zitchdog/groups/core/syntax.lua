@@ -7,7 +7,7 @@ local M = {}
 function M.create(palette, zitch_pattern, config)
 	local groups = {
 		-- paste groups here
-		Comment = { fg = palette.gray, gui = config.italic_comments and "italic" or "NONE" },
+		Comment = { fg = palette.gray, italic = config.italic_comments or nil },
 		Constant = zitch_pattern.Purple,
 		String = zitch_pattern.Green,
 		Character = zitch_pattern.GreenBold,
@@ -48,11 +48,11 @@ function M.create(palette, zitch_pattern, config)
 		Delimiter = zitch_pattern.PinkBold,
 
 		Ignore = {},
-		Bold = { gui = "bold" },
-		Underlined = { gui = "underline" },
-		Italic = { gui = "italic" },
-		Error = { fg = palette.red, gui = "bold,underline" },
-		Todo = { fg = palette.green, gui = "bold,italic" },
+		Bold = { bold = true },
+		Underlined = { underline = true },
+		Italic = { italic = true },
+		Error = { fg = palette.red, bold = true, underline = true },
+		Todo = { fg = palette.green, bold = true, italic = true },
 		LspInlayHint = { fg = palette.partinglilac, bg = "NONE" },
 
 		-- rust

@@ -33,12 +33,13 @@ describe("load", function()
 		ok(hl("LspFloatWinNormal").link, "LspFloatWinNormal ended up with no link")
 	end)
 
-	it("explicit false overrides gui attributes", function()
+	it("boolean attributes are applied and false stays off", function()
 		local core = require("zitchdog.common.core")
 
 		core.applyHighlights({
-			ZitchdogExplicitFalse = {
-				gui = "bold,italic,underline,undercurl,strikethrough,inverse",
+			ZitchdogAttrsOn = { bold = true, italic = true, underline = true, strikethrough = true, reverse = true },
+			ZitchdogUndercurlOn = { undercurl = true },
+			ZitchdogAttrsOff = {
 				bold = false,
 				italic = false,
 				underline = false,
@@ -48,14 +49,15 @@ describe("load", function()
 			},
 		})
 
-		local styles = hl("ZitchdogExplicitFalse")
+		local on = hl("ZitchdogAttrsOn")
+		ok(on.bold and on.italic and on.underline and on.strikethrough and on.reverse, "attributes should be set")
+		ok(hl("ZitchdogUndercurlOn").undercurl, "undercurl should be set")
 
-		ok(not styles.bold, "bold should be false")
-		ok(not styles.italic, "italic should be false")
-		ok(not styles.underline, "underline should be false")
-		ok(not styles.undercurl, "undercurl should be false")
-		ok(not styles.strikethrough, "strikethrough should be false")
-		ok(not styles.reverse, "reverse should be false")
+		local off = hl("ZitchdogAttrsOff")
+		ok(
+			not (off.bold or off.italic or off.underline or off.undercurl or off.strikethrough or off.reverse),
+			"attributes should be off"
+		)
 	end)
 
 	it("ansi cyan is not the same color as ansi blue", function()

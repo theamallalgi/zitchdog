@@ -6,7 +6,6 @@ local allowed = {
 	fg = true,
 	bg = true,
 	sp = true,
-	gui = true,
 	link = true,
 	blend = true,
 	bold = true,
