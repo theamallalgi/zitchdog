@@ -2,12 +2,12 @@ local config = require("zitchdog.config")
 
 local M = {}
 
----@param opts ZitchdogConfig?
+---@param opts ZitchdogOpts?
 function M.setup(opts)
 	config.options = vim.tbl_deep_extend("force", config.options, opts or {})
 end
 
----@param opts ZitchdogConfig?
+---@param opts ZitchdogOpts?
 function M.load(opts)
 	if opts then
 		M.setup(opts)

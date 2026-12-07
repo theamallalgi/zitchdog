@@ -4,15 +4,17 @@ local M = {}
 ---| "grape"
 ---| "pine"
 
+-- INFO: what a caller may pass to setup() and load(): every field optional.
 ---@class ZitchdogConfig
----@field variant ZitchdogVariant the default colorscheme variant
----@field transparent_bg boolean
----@field disable_cursorline boolean
----@field italic_comments boolean
----@field clean_mode boolean
+---@class ZitchdogOpts
+---@field variant ZitchdogVariant?
+---@field transparent_bg boolean?
+---@field disable_cursorline boolean?
+---@field italic_comments boolean?
+---@field clean_mode boolean?
 ---@field fg string?
 ---@field bg string?
----@field colors table<string, string>
+---@field colors table<string, string>?
 
 ---@type ZitchdogConfig
 M.options = {
