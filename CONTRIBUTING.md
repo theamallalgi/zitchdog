@@ -1,38 +1,93 @@
-# Developers! Developers! Developers!
+# Contributing
 
-Thank you for considering contributing to **Zitchdog**. Bug fixes, plugin support, extras/ports for other tools, documentation improvements, and suggestions are welcome. The goal is to keep Zitchdog simple, consistent, and lightweight.
+Zitchdog is a Neovim colorscheme with two variants, `grape` and `pine`. The load path is one pipeline:
 
-## 1. Getting Started
+```text
+palette -> variant resolve (config overrides) -> groups (core + plugins) -> apply -> terminal colors -> ports
+```
 
-1. Fork the repository and clone it.
-2. Enable the repo hooks: `git config core.hooksPath .githooks`
-3. Create a branch following the [naming conventions](#21-branch-naming).
-4. Make your changes and [test them](#5-testing-and-quality-checks).
-5. Commit using [Conventional Commits](#22-commit-messages).
-6. Push your branch and open a Pull Request.
+Use the table of contents of your viewer to jump to the task.
 
-**Tools:** Neovim, [stylua](https://github.com/JohnnyMorganz/StyLua), [luacheck](https://github.com/lunarmodules/luacheck), and `tmux` and `rg` (visual snapshots only).
+If a change may not fit the project, [open an issue](https://github.com/theamallalgi/zitchdog/issues/new/choose) before writing code.
 
-> [!TIP]
-> If you are unsure whether an idea fits the project, [open an issue](https://github.com/theamallalgi/zitchdog/issues/new/choose) first and discuss it before implementing it.
+## Issues
 
-## 2. Branching and Commits
+An issue needs a short title and a plain description of the problem or the request.
 
-### 2.1 Branch Naming
+- telescope preview background does not match the pine variant
+- add support for noice.nvim
+- low contrast in floating windows
 
-Use a valid Conventional Commit type as the branch prefix. Keep it brief and descriptive.
+Do not use generative AI to write or format simple issue reports.
+
+## Setup
+
+### Tools
+
+| Tool                                                                | Purpose                                            |
+| ------------------------------------------------------------------- | -------------------------------------------------- |
+| Neovim                                                              | Runs the plugin. 0.9 or newer for `./scripts/test` |
+| [stylua](https://github.com/JohnnyMorganz/StyLua) 2.5.2             | Formats Lua (tabs, see `stylua.toml`)              |
+| [luacheck](https://github.com/lunarmodules/luacheck)                | Lints Lua (see `.luacheckrc`)                      |
+| [shellcheck](https://www.shellcheck.net/)                           | Lints the shell scripts                            |
+| [lua-language-server](https://github.com/LuaLS/lua-language-server) | Checks type annotations                            |
+| `tmux`, `rg`                                                        | Visual snapshots only                              |
+
+The plugin loads on Neovim 0.8 and newer. Only the test runner needs 0.9.
+
+### Clone and enable the hook
+
+```sh
+git clone https://github.com/<you>/zitchdog
+cd zitchdog
+git config core.hooksPath .githooks
+```
+
+The hook runs before every push (see [What CI and the hook run](#what-ci-and-the-hook-run)).
+
+### Load the colorscheme without your own config
+
+```sh
+nvim --clean -u scripts/minimal_init.lua
+```
+
+Then run `:colorscheme zitchdog-grape` or `:colorscheme zitchdog-pine`.
+
+## Layout
+
+```text
+lua/zitchdog/
+  config.lua            user options and defaults
+  common/palette.lua    the color values, one table per variant
+  common/core.lua       applyHighlights, terminal colors, zitch_pattern presets
+  common/cterm.lua      the 256-color converter
+  groups/init.lua       the loader, requires every file under groups/
+  groups/core/          editor, syntax, treesitter, diagnostics, languages
+  groups/plugins/       one file per plugin
+extras/                 ports for other applications
+scripts/  tests/        verification tooling, fixtures, snapshots
+```
+
+Two rules shape the code:
+
+1. Group modules contain no hex values. Colors come from the palette, so user overrides reach every group.
+2. There is no registry. The loader requires every `.lua` file under `groups/` and merges the results. A new file is picked up without further changes.
+
+> [!IMPORTANT]
+> Zitchdog does not aim to support every plugin or tool. Popularity alone does not justify new support. Keep changes focused, follow the existing structure, and use short lowercase comments only where they help. Read the code before changing it.
+
+## Branches and commits
+
+Name a branch with a commit type as the prefix, followed by a short description:
 
 ```text
 feat/new-plugin-support
 fix/issue-description
 docs/update-readme
 refactor/simplify-groups
-chore/update-dependencies
 ```
 
-### 2.2 Commit Messages
-
-We use **[conventional commits](https://www.conventionalcommits.org/en/v1.0.0/)**. Commits that do not follow this format might not be accepted.
+Commits follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/). A commit that does not follow the format may be rejected.
 
 ```text
 <type>(optional scope): <brief summary>
@@ -42,77 +97,31 @@ We use **[conventional commits](https://www.conventionalcommits.org/en/v1.0.0/)*
 CLOSES #X
 ```
 
-The summary must be brief, meaningful, and **written in lowercase**.
+The summary is brief and lowercase.
 
-### 2.3 Commit Types
-
-| Type       | Usage                                              |
-| ---------- | -------------------------------------------------- |
-| `feat`     | New features, plugin support, or extras/ports      |
-| `fix`      | Bug fixes                                          |
-| `docs`     | Documentation changes                              |
-| `refactor` | Code changes that do not add features or fix bugs  |
-| `chore`    | Maintenance, dependencies, and other project tasks |
-
-### 2.4 Examples
+| Type       | Use                                               |
+| ---------- | ------------------------------------------------- |
+| `feat`     | New features, plugin support, extras or ports     |
+| `fix`      | Bug fixes                                         |
+| `docs`     | Documentation changes                             |
+| `refactor` | Code changes that add no feature and fix no bug   |
+| `test`     | Tests, fixtures and snapshots                     |
+| `style`    | Formatting only, no change in behavior            |
+| `ci`       | Workflows and the pre-push hook                   |
+| `chore`    | Maintenance, dependencies and other project tasks |
 
 ```text
 feat(nvim/groups): add support for blink.cmp
 fix(pine): correct contrast in visual selection
-docs(extras/rex): update installation instructions
-refactor: simplify palette table
-feat(extras/ghostty): add pine variant support
+docs(extras/kitty): update installation instructions
+test(visual): re-capture snapshots
 ```
 
-**Avoid vague messages** such as `wip: working on something` or `update: fixed stuff`.
-Describe the actual change.
+Messages such as `wip: working on something` or `update: fixed stuff` do not describe the change and are rejected.
 
-## 3. Issues and Suggestions
+## Add a plugin
 
-Issues do not need a formal writing style. Explain the problem or idea in your own words, with a brief title that says what it is about.
-
-- telescope preview background does not match pine variant
-- add support for noice.nvim
-- low contrast in floating windows
-
-> Please do not overthink the wording.
-> You are a human communicating an idea to other humans, and natural language is enough.
-> The use of **Generative AI** to write or format simple issue reports is discouraged.
-
-## 4. Code and Project Guidelines
-
-Keep contributions simple, focused, and consistent with the project.
-
-- Follow existing structure and conventions.
-- Use brief, lowercase comments when necessary.
-- Avoid unnecessary abstractions and complexity.
-- Keep changes focused; avoid unrelated modifications.
-- Prefer simple solutions that follow the Unix philosophy.
-- Popularity alone does not justify adding plugin or tool support.
-- Finally, and perhaps most importantly: **READ THE CODE**.
-
-> [!IMPORTANT]
-> Zitchdog aims to remain lightweight and straightforward,  
-> not a collection of support files for every possible plugin or tool.  
-> Please keep this philosophy in mind when contributing.
-
-### 4.1 Project Layout
-
-```text
-lua/zitchdog/
-  config.lua          user options and defaults
-  common/palette.lua  the color values, one table per variant
-  common/core.lua     palette resolution, applyHighlights, zitch_pattern presets
-  groups/init.lua     loader, requires every other file in groups/
-  groups/core/        editor, syntax, treesitter, diagnostics, languages
-  groups/plugins/     one file per plugin
-extras/               ports for other applications
-scripts/  tests/      verification tooling, fixtures, snapshots
-```
-
-### 4.2 Plugin Support (for Neovim/Vim)
-
-Each plugin gets one file in [lua/zitchdog/groups/plugins/](https://github.com/theamallalgi/zitchdog/tree/main/lua/zitchdog/groups/plugins). A module looks like this:
+Each plugin has one file in [lua/zitchdog/groups/plugins/](https://github.com/theamallalgi/zitchdog/tree/main/lua/zitchdog/groups/plugins):
 
 ```lua
 local M = {}
@@ -136,131 +145,214 @@ end
 return M
 ```
 
-**Steps**
+`M.url` must point at the plugin repository. The README plugin table is generated from it.
 
-1. Find the group names in the plugin's docs or source, or inspect them live with `:hi <Prefix><Tab>` and `:Inspect`.
+Steps:
+
+1. Find the group names in the plugin docs or source. Inspect them live with `:hi <Prefix><Tab>` and `:Inspect`.
 2. Create `lua/zitchdog/groups/plugins/<name>.lua` in flatcase (`indentblankline.lua`, `neotree.lua`).
-3. That is all. There is no registry: the loader requires every `.lua` file under `groups/` and merges the results.
+3. Define the groups, then run the [checks](#checks).
 
-**Highlight attributes**
+### Highlight attributes
 
-`fg`, `bg`, `sp`, `bold`, `italic`, `underline`, `undercurl`, `strikethrough`, `reverse`, `standout`, `nocombine`, `blend`, `link`. `zitch_pattern` holds ready-made presets (`Red`, `PurpleBold`, `Gray`, ...).
+A group accepts `fg`, `bg`, `sp`, `blend`, `link`, and the booleans `bold`, `italic`, `underline`, `undercurl`, `strikethrough`, `reverse`, `standout` and `nocombine`. The `gui = "bold,italic"` string is removed. Use booleans.
+
+`zitch_pattern` holds presets (`Red`, `PurpleBold`, `Gray`, and others).
+
+`groups_spec` rejects unknown keys, so a misspelled attribute fails the test.
 
 > [!NOTE]
-> `link = "OtherGroup"` makes the group an alias of another one, and every other attribute on that group is ignored. The Vim port gets it as `highlight! link`.
+> `link = "OtherGroup"` makes the group an alias of another group. All other attributes on that group are ignored. The Vim port receives it as `highlight! link`.
 
-**Rules**
+### Rules
 
-- **Use the palette, never hex literals.** User overrides (`colors`, `fg`, `bg`) only reach what goes through `palette`.
-- **Palette names are not hues.** `cyan` is green in pine, and `lilac` is red. Check both variants, and match what similar groups in `core/editor.lua` do for the same role.
-- **One owner per group.** Modules merge into a single table and file order is not guaranteed. Search the repo before defining a group, and never redefine one that another file owns.
-- **Respect `transparent_bg`.** Large background fills must use `config.transparent_bg and "NONE" or palette.<color>`.
-- **Stay pure.** `create()` only returns a table. Do not call `nvim_set_hl` or touch globals.
-- **Watch the Vim port.** `core/` files `palette`, `editor`, `syntax`, `languages` and `diagnostics` are also compiled into the Vim port by CI. Keep them free of Neovim-only logic. `plugins/` and `treesitter` are not ported.
-- **Format:** tabs, 120 columns, enforced by `stylua`. Annotate with LuaLS types as shown above.
+- **Use the palette, never hex literals.** User overrides (`colors`, `fg`, `bg`) only reach values that go through `palette`.
+- **Palette names are slots, not fixed hues.** `cyan` is green in pine and `lilac` is red. Check both variants and match what similar groups in `core/editor.lua` do for the same role.
+- **One owner per group.** Modules merge into one table. If two files define the same group, one definition is silently dropped. Search first: `rg -n '^\s*GroupName\s*=' lua`.
+- **Respect `transparent_bg`.** Large background fills use `config.transparent_bg and "NONE" or palette.<color>`.
+- **Keep `create()` pure.** It returns a table. It does not call `nvim_set_hl` or modify globals.
+- **Keep the Vim port in mind.** CI compiles the `core/` files `palette`, `editor`, `syntax`, `languages` and `diagnostics` into the Vim port. They must not contain Neovim-only logic. `plugins/` and `treesitter` are not ported.
+- **Keep the load path light.** It runs on every `:colorscheme`. Work that can happen once at require time must not happen at load time.
+- **Format.** Tabs, 120 columns, enforced by stylua. Annotate with LuaLS types as shown above.
 
-### 4.3 Extras and Ports
+## Add a palette color
 
-New integrations for other applications belong under [extras/](https://github.com/theamallalgi/zitchdog/tree/main/extras). Extras are hand-written, there is no generator. Before adding one, check whether support already exists, as it may only need updating.
+A group that needs a color the palette lacks requires a new palette key. A new key touches five places:
 
-Take colors from [extras/colors/](https://github.com/theamallalgi/zitchdog/tree/main/extras/colors) or the README. Do not invent values.
+1. **`lua/zitchdog/common/palette.lua`.** Add the key to both variants, including when the value is identical. `palette_spec` fails if the variants have different keys or a value is not valid hex.
+2. **Same file.** Add a `---@field` line to the `ZitchdogPalette` class:
 
-#### 4.3.1 New Integrations
+   ```lua
+   ---@field partinglilac string
+   ```
 
-1. **All variants.** Implement every variant, currently `Grape` and `Pine`. Partial implementations will not be accepted as new feature contributions.
-2. **File naming.** `zitchdog-<variant>.<ext>`, all lowercase, inside `extras/<application>/`.
+3. **`README.md`.** Add a row to the "Available colors and hex codes" table.
+4. **`extras/colors/`.** Update the `lua`, `json` and `css` dumps for both variants. Lua and JSON use the camelCase key. CSS names are lowercase (`--zitchdog-blendinggreen`).
+5. **`lua/zitchdog/groups/core/palette.lua`.** Add `Zitch<Name>` (foreground) and `ZitchBg<Name>` (background) for the key.
+
+When a literal moves into the palette, keep the exact hex string, including its case. `verify-noop.sh` compares strings.
+
+## Add an extra
+
+Integrations for other applications live in [extras/](https://github.com/theamallalgi/zitchdog/tree/main/extras). Extras are written by hand. There is no generator. Check whether support already exists before adding one, since it may only need an update.
+
+Take colors from [extras/colors/](https://github.com/theamallalgi/zitchdog/tree/main/extras/colors) or the README. Do not introduce values that are not in the palette.
+
+### New integration
+
+1. **All variants.** Implement `grape` and `pine`. A partial integration is not accepted as a new feature.
+2. **File naming.** `zitchdog-<variant>.<ext>`, lowercase, inside `extras/<application>/`:
+
    ```sh
    extras/alacritty/zitchdog-grape.toml
    extras/kitty/zitchdog-pine.conf
    ```
-3. **README.** Every integration needs an `extras/<application>/README.md` with installation steps and any application-specific configuration.
+
+3. **README.** `extras/<application>/README.md` holds the installation steps and any application-specific configuration.
 
 > [!IMPORTANT]
-> Screenshots and other images are **not allowed** in integration READMEs.
+> Screenshots and other images are not allowed in integration READMEs.
 
-**Common mistakes:** one variant only, colors that are not in the palette, a missing README.
+Common rejections: one variant only, colors outside the palette, missing README.
 
-**Pull Request title:** `feat(extras): add <application> theme support`
+Pull request title: `feat(extras): add <application> theme support`.
 
-#### 4.3.2 Updating Existing Integrations
+### Updating an integration
 
-Fixes for outdated configs, compatibility issues, broken themes, or missing variants are welcome and do not need to cover every variant. Changes must stay consistent with the official palettes.
+Fixes for outdated configs, compatibility problems, broken themes or missing variants do not need to cover every variant. Values must stay consistent with the official palettes.
 
-**Pull Request title:** `fix(extras/<application>): <description>`
+Pull request title: `fix(extras/<application>): <description>`.
 
-## 5. Testing and Quality Checks
+## Checks
 
-> Properly test your changes before pushing them.
-
-### 5.1 Commands
+### Format, lint and types
 
 ```sh
-stylua lua/ scripts/ colors/ tests/ && luacheck lua/ --globals vim # format and lint (same as CI)
-./scripts/test                                                     # unit tests (needs Neovim 0.9 or newer)
-./scripts/verify-noop.sh [base-branch]                             # dump groups per variant and diff against main
-./scripts/visual-setup.sh                                          # once per machine, installs the snapshot plugins
-./scripts/verify-visual.sh                                         # re-render tests/fixtures and diff against tests/snapshots
-./scripts/snapshot.sh tests/fixtures/sample.lua                    # re-capture one snapshot
+stylua --check lua scripts colors tests
+luacheck lua scripts colors tests
+shellcheck scripts/*.sh scripts/test .githooks/*
+git diff --check
 ```
 
-### 5.2 What to Check
+| Command            | Verifies                                   |
+| ------------------ | ------------------------------------------ |
+| `stylua`           | Formatting                                 |
+| `luacheck`         | No stray globals, no unused variables      |
+| `shellcheck`       | Shell scripts                              |
+| `git diff --check` | No trailing whitespace or conflict markers |
 
-- Load both variants: `nvim --clean -u scripts/minimal_init.lua`, then `:colorscheme zitchdog-pine`.
-- Confirm new or changed groups render correctly in the real plugin or UI element.
-- **Pure refactors** must report `IDENTICAL` from `verify-noop.sh` for every variant.
-- **Intentional color changes** report `DIFFERS`. That is expected. Paste the diff into your PR, and re-capture the affected snapshots ([5.3](#53-visual-snapshots)).
-- For `extras/`, confirm the theme applies in the target application.
+Type check with lua-language-server and the check-only config, which loads the Neovim runtime types:
 
-### 5.3 Visual Snapshots
+```sh
+VIMRUNTIME="$(nvim --headless +'lua io.write(vim.env.VIMRUNTIME)' +q 2>&1)" \
+  lua-language-server --check . --checklevel=Hint \
+  --configpath .luarc.check.json --logpath /tmp/luals-zitchdog
+```
 
-`tests/snapshots` holds a terminal screen capture for each fixture in `tests/fixtures`, rendered with the grape variant. The plugins they need are installed into `~/.cache/zitchdog-visual` and pinned by `tests/lazy-lock.json`, so your own Neovim config is never touched.
+The expected result is "no problems found".
+
+> [!NOTE]
+> `.luarc.json` is the minimal editor config. Do not add `runtime.version` or `workspace.library` to it, because they break editor diagnostics. The runtime library lives only in `.luarc.check.json`.
+
+### Unit tests and load check
+
+```sh
+./scripts/test
+```
+
+This runs the specs in `tests/spec/` and requires Neovim 0.9 or newer.
+
+Load both variants. The message list must be empty and the exit code 0:
+
+```sh
+for v in grape pine; do
+  nvim --headless --clean -u scripts/minimal_init.lua \
+    +"lua require('zitchdog').load({variant='$v'}); io.write(vim.fn.execute('messages'))" +qa
+  echo "[$v] exit $?"
+done
+```
+
+For new or changed groups, also inspect them in the real plugin or UI element.
+
+### Color comparison
+
+```sh
+./scripts/verify-noop.sh [base-branch]
+```
+
+The script dumps every group per variant, including the values `nvim_set_hl` stored, and compares them with `main`.
+
+- A pure refactor must report `IDENTICAL` for both variants.
+- An intentional color change reports `DIFFERS`. Confirm that every changed line is intended and include the diff in the pull request.
+
+> [!WARNING]
+> `verify-noop.sh` creates and removes `../zitchdog-verify` itself. Run it alone. Do not create a worktree with that name. A stale directory is removed with `git worktree remove --force ../zitchdog-verify; git worktree prune`.
+
+### Visual snapshots
+
+`tests/snapshots` holds a terminal screen capture per fixture in `tests/fixtures`, rendered with the grape variant. The required plugins install into `~/.cache/zitchdog-visual` and are pinned by `tests/lazy-lock.json`. The user config is not touched.
 
 ```sh
 ./scripts/visual-setup.sh    # once per machine, needs git, tmux, rg and network access
-./scripts/verify-visual.sh   # takes about 15 seconds, every snapshot must report MATCH
+./scripts/verify-visual.sh   # about 15 seconds, every snapshot must report MATCH
 ```
 
-Snapshots are named `<fixture>[.<trigger>].snap`. A trigger opens a popup before the capture (`telescope`, `noice`):
+An on-screen color change makes a snapshot report `CHANGED`. Re-capture the snapshot and read the diff before committing it. Snapshots are named `<fixture>[.<trigger>].snap`. A trigger opens a popup before the capture.
 
 ```sh
 ./scripts/snapshot.sh tests/fixtures/sample.lua
 ./scripts/snapshot.sh tests/fixtures/sample.md noice
 ```
 
-Intentional color changes make `verify-visual.sh` report `CHANGED`. Re-capture the affected snapshots and read the diff before committing them. To start from a clean cache, delete `~/.cache/zitchdog-visual` and run `visual-setup.sh` again.
+`tests/fixtures/sample.lua` is sample input rendered into the snapshots. Do not edit it to satisfy a linter. luacheck skips it. For a cold cache, delete `~/.cache/zitchdog-visual` and run `visual-setup.sh` again.
 
-### 5.4 CI and Pre-push Hook
+### What CI and the hook run
 
-CI runs on every push to `main` and every Pull Request: `stylua --check` on `lua/ scripts/ colors/ tests/`, `luacheck lua/ --globals vim`, `./scripts/test`, and a headless load of both variants. A Pull Request will not merge if any of them fails. The visual snapshots are not part of CI.
+CI runs on every push to `main` and every pull request:
 
-The pre-push hook (`.githooks/pre-push`) runs `stylua` over `lua/ scripts/ colors/ tests/`, auto-fixes formatting and blocks the push so you can re-commit, then runs `verify-noop.sh`. It does not run the visual snapshots.
+- `stylua --check` and `luacheck` over `lua scripts colors tests`
+- `./scripts/test`
+- a headless load of both variants
+
+A pull request does not merge while any of these fails. Visual snapshots are not part of CI.
+
+The pre-push hook (`.githooks/pre-push`) runs in this order:
+
+1. stylua over the same paths. If files change, the hook reformats them and stops the push. Commit the result and push again.
+2. luacheck.
+3. `verify-noop.sh`.
+
+The hook does not run visual snapshots.
 
 > [!WARNING]
-> `verify-noop.sh` fails on any intentional color change. For deliberate visual edits, push with `git push --no-verify`.
-> [Lazygit](https://github.com/jesseduffield/lazygit) users, format your code before committing.
+> `verify-noop.sh` fails on any intentional color change. Push deliberate visual edits with `git push --no-verify`.
+> [Lazygit](https://github.com/jesseduffield/lazygit) users must format code before committing.
 
-## 6. Project Assets and Documentation
+### Checks per change
 
-Do not modify or replace existing project assets unless your contribution specifically concerns them. This includes header images, screenshots, `docs/assets`, and README presentation.
+| Change                   | Run                                                         |
+| ------------------------ | ----------------------------------------------------------- |
+| Docs only                | `git diff --check`                                          |
+| A plugin or group        | format, lint, types, tests, load check, `verify-noop.sh`    |
+| The palette or any color | all of the above, `verify-visual.sh`, and the palette steps |
+| `extras/`                | confirm the theme applies in the target application         |
 
-**If documentation needs updating because of your contribution, modify only the relevant documentation** (text only).
+## Pull requests
 
-## 7. Pull Requests
+A pull request includes:
 
-- Explain what the change does and why it is needed.
-- Reference related issues when applicable.
-- Include before/after screenshots for visual changes.
-- Include the `verify-noop.sh` output when colors changed on purpose.
-- Follow the branch and commit conventions described above.
+- what the change does and why it is needed
+- references to related issues
+- before and after screenshots for visual changes
+- the `verify-noop.sh` output when colors changed on purpose
+- branch and commit names that follow the conventions above
 
-> Pull Requests may be adjusted during review to keep the implementation simple and consistent with the project.
+Documentation changes are limited to the text affected by the contribution. Project assets (header images, screenshots, `docs/assets`, README presentation) are not modified unless the contribution concerns them.
 
-## 8. Final Notes
+Pull requests may be adjusted during review to keep the implementation simple and consistent with the project.
 
-Suggestions are always welcome. Help me out!
+## Maintainers
 
-> [!NOTE]
-> Keep it simple. Explain the problem, suggest a solution if you have one, and let me figure out the rest.  
-> And make sure to read [Section 4: Code and Project Guidelines](#4-code-and-project-guidelines) before making any changes.
+A push that changes `lua/**`, `scripts/generate_vim.lua` or the workflow file triggers `sync-vim.yml`. It regenerates the Vim port and copies it to `theamallalgi/zitchdog.vim`. `ci.yml` and the pre-push hook do not trigger it. Read the workflow triggers before each push.
 
-> Hoc est totum, amici!
+With `push.followTags` enabled, a plain `git push` also sends annotated tags. Use `git push --no-follow-tags origin main` to keep a tag local.
