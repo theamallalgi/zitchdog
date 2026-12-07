@@ -13,6 +13,7 @@ local core = {}
 ---@field standout boolean?
 ---@field nocombine boolean?
 ---@field blend integer?
+---@field link string?
 ---@alias ZitchdogHighlights table<string, ZitchdogHighlight>
 
 -- INFO: applies a table of { GroupName = { fg, bg, sp, bold, italic, ... } }
