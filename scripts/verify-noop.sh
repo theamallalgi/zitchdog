@@ -52,7 +52,7 @@ for variant in "${VARIANTS[@]}"; do
 		echo -e "[${variant}] ${GREEN}${BOLD}IDENTICAL${RESET}"
 	else
 		echo -e "[${variant}] ${RED}${BOLD}DIFFERS${RESET}"
-		diff "$base_out" "$current_out" | while IFS= read -r line; do
+    { diff "$base_out" "$current_out" || true; } | while IFS= read -r line; do
 			case "$line" in
 			"<"*) echo -e "  ${RED}${line}${RESET}" ;;
 			">"*) echo -e "  ${GREEN}${line}${RESET}" ;;
