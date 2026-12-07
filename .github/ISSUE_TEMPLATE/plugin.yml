@@ -1,0 +1,28 @@
+name: Plugin support
+description: Request highlight groups for a plugin
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Title: `<plugin>: add support`.
+
+        Popularity alone does not justify new support. Explain why the plugin belongs in the project.
+  - type: input
+    id: url
+    attributes:
+      label: Plugin repository
+      placeholder: https://github.com/author/plugin-name
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Why it belongs
+    validations:
+      required: true
+  - type: textarea
+    id: groups
+    attributes:
+      label: Groups that look wrong
+      description: Screenshots, `:Inspect` output or group names, if known.

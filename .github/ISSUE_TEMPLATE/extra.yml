@@ -1,0 +1,36 @@
+name: Extra
+description: Request or fix a theme for another application
+labels: [extras]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Title: `<application>: description`. Example: `ghostty: pine variant is missing`.
+  - type: input
+    id: application
+    attributes:
+      label: Application
+    validations:
+      required: true
+  - type: dropdown
+    id: variants
+    attributes:
+      label: Variants
+      multiple: true
+      options:
+        - grape
+        - pine
+    validations:
+      required: true
+  - type: input
+    id: docs
+    attributes:
+      label: Theme documentation
+      description: Link to the application's theme or color configuration docs.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Existing config to fix, what is broken, or anything specific to the application.

@@ -1,0 +1,59 @@
+name: Bug report
+description: Something is not working
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Title: `<topic>: description` when the topic is obvious (plugin, application or area), otherwise the phrase as is. Lowercase and brief.
+  - type: dropdown
+    id: variant
+    attributes:
+      label: Variant
+      options:
+        - grape
+        - pine
+        - both
+        - not applicable
+    validations:
+      required: true
+  - type: input
+    id: topic
+    attributes:
+      label: Topic
+      description: Plugin, application under extras, or area (palette, config, lualine, ...).
+      placeholder: telescope
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What was expected
+    validations:
+      required: true
+  - type: textarea
+    id: inspect
+    attributes:
+      label: Inspect output
+      description: Run `:Inspect` on the affected text and paste the result. For highlight problems.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Neovim version
+      description: First line of `nvim --version`.
+      placeholder: NVIM v0.12.6
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: Zitchdog setup
+      description: Your `setup()` call, if any.
+      render: lua
