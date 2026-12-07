@@ -1,5 +1,3 @@
 {
-  "runtime.version": "LuaJIT",
-  "workspace.library": ["$VIMRUNTIME/lua", "${3rd}/luv/library"],
-  "diagnostics.disable": ["unused-local"]
+	"diagnostics.disable": ["unused-local"]
 }
