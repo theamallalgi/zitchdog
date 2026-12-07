@@ -1,12 +1,6 @@
 ---@alias RGB [number, number, number]
 
-local hsluv = require("zitchdog.common.hsluv")
--- local palette = require("zitchdog.common.palette")
-
 local color = {}
-
--- local foreground = "#da8774"
--- local background = "#0d0910"
 
 ---@param hexstr string
 ---@return RGB
@@ -52,22 +46,6 @@ end
 ---@return string
 function color.lighten(hex, amount, fg)
 	return color.blend(hex, fg, math.abs(amount))
-end
-
----@param colour string
----@param percentage number
----@return string
-function color.brighten(colour, percentage)
-	local hsl = hsluv.hex_to_hsluv(colour)
-	local larpSpace = 100 - hsl[3]
-
-	if percentage < 0 then
-		larpSpace = hsl[3]
-	end
-
-	hsl[3] = hsl[3] + larpSpace * percentage
-
-	return hsluv.hsluv_to_hex(hsl)
 end
 
 return color

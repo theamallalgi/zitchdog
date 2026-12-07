@@ -63,17 +63,4 @@ function M.get(variant)
 	return M.build(require("zitchdog.colors").resolve(variant))
 end
 
----re-reads the palette after a variant switch, only for colorscheme = "zitchdog"
-function M.refresh()
-	local ll = vim.g.lightline
-	if vim.fn.exists("*lightline#init") == 0 or type(ll) ~= "table" or ll.colorscheme ~= "zitchdog" then
-		return
-	end
-
-	vim.g["lightline#colorscheme#zitchdog#palette"] = M.get()
-	vim.fn["lightline#init"]()
-	vim.fn["lightline#colorscheme"]()
-	vim.fn["lightline#update"]()
-end
-
 return M
