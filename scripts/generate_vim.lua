@@ -109,6 +109,7 @@ for _, variant in ipairs(variants) do
 	require("zitchdog").load({ variant = variant })
 	-- state.lua holds the resolved palette (variant + overrides) and config of the last load
 	local palette, config = require("zitchdog.state").get()
+	assert(palette and config, "zitchdog: no state after load")
 
 	local lines = {
 		banner,
