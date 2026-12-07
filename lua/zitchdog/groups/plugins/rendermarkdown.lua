@@ -41,7 +41,7 @@ function M.create(palette, zitch_pattern, config)
 		RenderMarkdownChecked = { fg = palette.cyan },
 		RenderMarkdownTodo = { fg = palette.orange },
 		-- syntax
-		["@spell.markdown"] = { fg = "#c0c9c3" },
+		["@spell.markdown"] = { fg = palette.partingwhite },
 	}
 	return groups
 end

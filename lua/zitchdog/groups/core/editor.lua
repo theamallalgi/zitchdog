@@ -16,7 +16,7 @@ function M.create(palette, zitch_pattern, config)
 		-- CursorLine = { bg = palette.lightblack }, -- default
 		-- CursorLine = { bg = config.transparent_bg and "NONE" or palette.charcoal }, -- when hidden
 		Cursor = { bg = palette.orange },
-		iCursor = { bg = "#c0c9c3" },
+		iCursor = { bg = palette.partingwhite },
 		lCursor = { bg = palette.magenta },
 		CursorIM = { bg = palette.magenta },
 		Directory = zitch_pattern.GreenBold,
@@ -31,10 +31,10 @@ function M.create(palette, zitch_pattern, config)
 		FoldColumn = { fg = palette.gray, bg = bg },
 		SignColumn = { bg = bg },
 		IncSearch = { fg = palette.maroon, bg = palette.red },
-		Substitute = { fg = "#c0c9c3", bg = "#051177", bold = true },
+		Substitute = { fg = palette.partingwhite, bg = palette.partingblue, bold = true },
 		LineNr = zitch_pattern.PurpleFaded,
 		CursorLineNr = { bg = config.transparent_bg and "NONE" or palette.charcoal, fg = palette.lilac },
-		MatchParen = { bg = palette.red, fg = "#c0c9c3", bold = true },
+		MatchParen = { bg = palette.red, fg = palette.partingwhite, bold = true },
 		Normal = { fg = palette.white, bg = bg },
 		Pmenu = { fg = palette.magenta, bg = bg },
 		PmenuSel = { fg = palette.magenta, bg = palette.mulberry, gui = "bold" },
@@ -149,10 +149,10 @@ function M.create(palette, zitch_pattern, config)
 		---@type ZitchdogHighlights
 		local clean = {
 			-- MatchParen = { bg = palette.maroon, fg = palette.red, bold = true },
-			NormalFloat = { fg = "#abb2bf", bg = "#0D0910" },
-			FloatBorder = { fg = "#2c1e36", bg = "NONE" },
-			FloatTitle = { fg = "#c0c9c3", bg = "#051177", bold = true },
-			FloatFooter = { fg = "#abb2bf", bg = "#0D0910" },
+			NormalFloat = { fg = palette.partingwhite, bg = palette.charcoal },
+			FloatBorder = { fg = palette.mulberry, bg = "NONE" },
+			FloatTitle = { fg = palette.partingwhite, bg = palette.partingblue, bold = true },
+			FloatFooter = { fg = palette.partingwhite, bg = palette.charcoal },
 		}
 		groups = vim.tbl_deep_extend("force", groups, clean)
 	end

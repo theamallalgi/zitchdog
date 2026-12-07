@@ -12,7 +12,7 @@ function M.create(palette, zitch_pattern, config)
 		diffAdded = { fg = palette.green, bg = palette.pine },
 		diffRemoved = { fg = palette.red, bg = palette.maroon },
 		diffChanged = { fg = palette.blue, bg = palette.indigo },
-		diffFile = { fg = "#c0c9c3", bg = "#051177", bold = false },
+		diffFile = { fg = palette.partingwhite, bg = palette.partingblue, bold = false },
 		diffIndexLine = { fg = palette.pink },
 		diffOldFile = { fg = palette.orange },
 		diffNewFile = { fg = palette.green },
@@ -20,12 +20,12 @@ function M.create(palette, zitch_pattern, config)
 		gitcommitDiff = { fg = palette.slate },
 
 		-- gitsigns.nvim: see https://github.com/lewis6991/gitsigns.nvim
-		GitSignsAddLn = { fg = "NONE", bg = "#091511" },
-		GitSignsChangeLn = { fg = "NONE", bg = "#121429" },
-		GitSignsDeleteLn = { fg = "NONE", bg = "#240d12" },
-		GitSignsAddInline = { fg = "NONE", bg = "#091511" },
-		GitSignsChangeInline = { fg = "NONE", bg = "#121429" },
-		GitSignsDeleteInline = { fg = "NONE", bg = "#240d12" },
+		GitSignsAddLn = { fg = "NONE", bg = palette.blendingGreen },
+		GitSignsChangeLn = { fg = "NONE", bg = palette.blendingBlue },
+		GitSignsDeleteLn = { fg = "NONE", bg = palette.blendingRed },
+		GitSignsAddInline = { fg = "NONE", bg = palette.blendingGreen },
+		GitSignsChangeInline = { fg = "NONE", bg = palette.blendingBlue },
+		GitSignsDeleteInline = { fg = "NONE", bg = palette.blendingRed },
 	}
 	return groups
 end

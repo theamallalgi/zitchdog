@@ -8,9 +8,9 @@ M.url = "https://github.com/mbbill/undotree"
 ---@return ZitchdogHighlights
 function M.create(palette, zitch_pattern, config)
 	local groups = {
-		UndotreeDiffAdd = { fg = "NONE", bg = "#00210F" },
-		UndotreeDiffChange = { fg = "NONE", bg = "#0D0F1F" },
-		UndotreeDiffDelete = { fg = "NONE", bg = "#210500" },
+		UndotreeDiffAdd = { fg = "NONE", bg = palette.blendingGreen },
+		UndotreeDiffChange = { fg = "NONE", bg = palette.blendingBlue },
+		UndotreeDiffDelete = { fg = "NONE", bg = palette.blendingRed },
 	}
 	return groups
 end

@@ -14,11 +14,11 @@ function M.create(palette, zitch_pattern, config)
 	if config.clean_mode then
 		---@type ZitchdogHighlights
 		local clean = {
-			LazyNormal = { fg = "#abb2bf", bg = palette.black },
-			LazyBorder = { fg = "#140D19", bg = "#140D19" },
-			LazyButton = { fg = "#abb2bf", bg = "#140D19" },
-			LazyButtonActive = { fg = "#c0c9c3", bg = "#051177", bold = true },
-			LazyH1 = { fg = "#c0c9c3", bg = "#051177", bold = true },
+			LazyNormal = { fg = palette.partingwhite, bg = palette.black },
+			LazyBorder = { fg = palette.mulberry, bg = palette.mulberry },
+			LazyButton = { fg = palette.partingwhite, bg = palette.mulberry },
+			LazyButtonActive = { fg = palette.partingwhite, bg = palette.partingblue, bold = true },
+			LazyH1 = { fg = palette.partingwhite, bg = palette.partingblue, bold = true },
 		}
 		groups = vim.tbl_deep_extend("force", groups, clean)
 	end

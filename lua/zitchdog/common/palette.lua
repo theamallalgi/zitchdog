@@ -32,6 +32,12 @@ local M = {}
 ---@field mulberry string
 ---@field teal string
 ---@field lightblack string
+---@field partingwhite string
+---@field partingblue string
+---@field partinglilac string
+---@field blendingGreen string
+---@field blendingBlue string
+---@field blendingRed string
 
 ---@type table<ZitchdogVariant, ZitchdogPalette>
 M.variants = {
@@ -67,6 +73,12 @@ M.variants = {
 		mulberry = "#2d1e26",
 		teal = "#083122",
 		lightblack = "#150a16",
+		partingwhite = "#c0c9c3",
+		partingblue = "#051177",
+		partinglilac = "#5f3c81",
+		blendingGreen = "#091511",
+		blendingBlue = "#121429",
+		blendingRed = "#240d12",
 	},
 	grape = {
 		purple = "#8543e4",
@@ -100,6 +112,12 @@ M.variants = {
 		mulberry = "#2e1d46",
 		teal = "#08313f",
 		lightblack = "#100d17",
+		partingwhite = "#c0c9c3",
+		partingblue = "#051177",
+		partinglilac = "#5f3c81",
+		blendingGreen = "#091511",
+		blendingBlue = "#121429",
+		blendingRed = "#240d12",
 	},
 }
 
