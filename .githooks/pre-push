@@ -16,6 +16,9 @@ if ! stylua --check "${paths[@]}"; then
   exit 1
 fi
 
+echo "Running luacheck..."
+luacheck "${paths[@]}"
+
 echo "Running verify-noop..."
 echo '------'
 ./scripts/verify-noop.sh
