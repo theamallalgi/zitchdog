@@ -16,6 +16,15 @@ local M = {}
 ---@field bg string?
 ---@field colors table<string, string>?
 
+-- INFO: the resolved options: the same fields with every default filled in
+---@class ZitchdogConfig: ZitchdogOpts
+---@field variant ZitchdogVariant the default colorscheme variant
+---@field transparent_bg boolean
+---@field disable_cursorline boolean
+---@field italic_comments boolean
+---@field clean_mode boolean
+---@field colors table<string, string>
+
 ---@type ZitchdogConfig
 M.options = {
 	variant = "grape", -- the default colorscheme variant

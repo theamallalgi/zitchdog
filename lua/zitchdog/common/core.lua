@@ -37,7 +37,7 @@ function core.applyHighlights(groups)
 end
 
 ---@param variant ZitchdogVariant
----@param config ZitchdogConfig?
+---@param config ZitchdogOpts?
 ---@return ZitchdogPalette palette
 ---@return string variant_name
 function core.createPaletteByVariant(variant, config)
