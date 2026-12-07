@@ -41,8 +41,9 @@ function M.fromRgb(rgb)
 	return 16 + 36 * ri + 6 * gi + bi
 end
 
+-- INFO: returns "NONE" when hex is not "#rrggbb"
 ---@param hex string
----@return integer|string index, or "NONE" when hex is not "#rrggbb"
+---@return integer|"NONE"
 function M.fromHex(hex)
 	local digits = hex:match("^#(%x%x%x%x%x%x)$")
 	if not digits then
