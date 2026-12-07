@@ -30,4 +30,10 @@ return {
 	mulberry = "#2d1e26",
 	teal = "#083122",
 	lightblack = "#150a16",
+	partingwhite = "#c0c9c3",
+	partingblue = "#051177",
+	partinglilac = "#5f3c81",
+	blendingGreen = "#091511",
+	blendingBlue = "#121429",
+	blendingRed = "#240d12",
 }

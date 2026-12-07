@@ -23,7 +23,7 @@ M.options = {
 	clean_mode = false, -- boolean, toggles the opinionated clean look
 	fg = nil, -- override the base foreground (defaults to the variant's white)
 	bg = nil, -- override the base background (defaults to the variant's black; ignored when transparent_bg = true)
-	colors = {}, -- override any specific palette color, e.g. { red = "#ff0000", purple = "#a277ff" }
+	colors = {}, -- override any specific palette color, e.g. { red = "#e4384c", purple = "#8543e4" }
 }
 
 return M
