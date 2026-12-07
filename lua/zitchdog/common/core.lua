@@ -1,6 +1,6 @@
 local core = {}
 
----@class ZitchdogHighlight
+---@class ZitchdogHighlight: vim.api.keyset.highlight
 ---@field fg string?
 ---@field bg string?
 ---@field sp string?
