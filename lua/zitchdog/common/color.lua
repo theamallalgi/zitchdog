@@ -20,11 +20,11 @@ end
 ---@param alpha number
 ---@return string
 function color.blend(fg, bg, alpha)
-	bg = hexToRGB(bg)
-	fg = hexToRGB(fg)
+	local fgRGB = hexToRGB(fg)
+	local bgRGB = hexToRGB(bg)
 
 	local blendChannel = function(i)
-		local ret = (alpha * fg[i] + ((1 - alpha) * bg[i]))
+		local ret = (alpha * fgRGB[i] + ((1 - alpha) * bgRGB[i]))
 
 		return math.floor(math.min(math.max(0, ret), 255) + 0.5)
 	end
