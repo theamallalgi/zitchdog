@@ -6,7 +6,7 @@ local M = {}
 ---@return ZitchdogHighlights
 function M.create(palette, zitch_pattern, config)
 	local groups = {
-		-- Highlight Groups setting all Available Colors as Foregrounds
+		-- all available colors as foregrounds
 		ZitchPurple = { fg = palette.purple },
 		ZitchGreen = { fg = palette.green },
 		ZitchOrange = { fg = palette.orange },
@@ -38,6 +38,13 @@ function M.create(palette, zitch_pattern, config)
 		ZitchMulberry = { fg = palette.mulberry },
 		ZitchTeal = { fg = palette.teal },
 		ZitchLightBlack = { fg = palette.lightblack },
+		ZitchPartingWhite = { fg = palette.partingwhite },
+		ZitchPartingBlue = { fg = palette.partingblue },
+		ZitchPartingLilac = { fg = palette.partinglilac },
+		ZitchBlendingGreen = { fg = palette.blendingGreen },
+		ZitchBlendingBlue = { fg = palette.blendingBlue },
+		ZitchBlendingRed = { fg = palette.blendingRed },
+		-- all available colors as backgrounds
 		ZitchBgPurple = { bg = palette.purple },
 		ZitchBgGreen = { bg = palette.green },
 		ZitchBgOrange = { bg = palette.orange },
@@ -69,6 +76,12 @@ function M.create(palette, zitch_pattern, config)
 		ZitchBgMulberry = { bg = palette.mulberry },
 		ZitchBgTeal = { bg = palette.teal },
 		ZitchBgLightBlack = { bg = palette.lightblack },
+		ZitchBgPartingWhite = { bg = palette.partingwhite },
+		ZitchBgPartingBlue = { bg = palette.partingblue },
+		ZitchBgPartingLilac = { bg = palette.partinglilac },
+		ZitchBgBlendingGreen = { bg = palette.blendingGreen },
+		ZitchBgBlendingBlue = { bg = palette.blendingBlue },
+		ZitchBgBlendingRed = { bg = palette.blendingRed },
 	}
 	return groups
 end
