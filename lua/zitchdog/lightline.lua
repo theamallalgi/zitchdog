@@ -1,20 +1,6 @@
 local M = {}
 
----@param hex string
----@return integer|string
-local function toCterm(hex)
-	local r, g, b = hex:match("^#(%x%x)(%x%x)(%x%x)$")
-	if not r then
-		return "NONE"
-	end
-
-	local function cube(v)
-		v = tonumber(v, 16)
-		return v < 48 and 0 or v < 115 and 1 or math.floor((v - 35) / 40)
-	end
-
-	return 16 + 36 * cube(r) + 6 * cube(g) + cube(b)
-end
+local toCterm = require("zitchdog.common.cterm").fromHex
 
 ---@param fg string
 ---@param bg string

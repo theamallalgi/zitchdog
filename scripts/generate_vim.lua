@@ -2,44 +2,13 @@
 
 vim.opt.rtp:prepend(vim.fn.getcwd())
 
+local toCterm = require("zitchdog.common.cterm").fromRgb
+
 local outDir = arg[1] or "build/vim"
 local variants = { "grape", "pine" }
 -- groups/core modules that make sense in Vim (treesitter and plugins are skipped on purpose)
 local scope = { "palette", "editor", "syntax", "languages", "diagnostics" }
 local attrs = { "bold", "italic", "underline", "undercurl", "strikethrough", "reverse", "standout" }
-local cube = { 0, 95, 135, 175, 215, 255 }
-
----@param rgb integer
----@return integer
-local function toCterm(rgb)
-	local r, g, b = bit.rshift(rgb, 16), bit.band(bit.rshift(rgb, 8), 0xff), bit.band(rgb, 0xff)
-
-	---@param v integer
-	---@return integer
-	local function nearest(v)
-		local best, bestDist = 1, math.huge
-		for i, level in ipairs(cube) do
-			local dist = math.abs(v - level)
-			if dist < bestDist then
-				best, bestDist = i, dist
-			end
-		end
-		return best
-	end
-
-	local ri, gi, bi = nearest(r), nearest(g), nearest(b)
-	local cubeDist = (r - cube[ri]) ^ 2 + (g - cube[gi]) ^ 2 + (b - cube[bi]) ^ 2
-
-	-- dark themes live near black, so the 24-step gray ramp often beats the 6x6x6 cube
-	local step = math.min(23, math.max(0, math.floor(((r + g + b) / 3 - 8) / 10 + 0.5)))
-	local gray = 8 + 10 * step
-	local grayDist = (r - gray) ^ 2 + (g - gray) ^ 2 + (b - gray) ^ 2
-
-	if grayDist < cubeDist then
-		return 232 + step
-	end
-	return 16 + 36 * (ri - 1) + 6 * (gi - 1) + (bi - 1)
-end
 
 ---@param name string
 ---@param hl vim.api.keyset.get_hl_info
