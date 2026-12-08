@@ -1,0 +1,41 @@
+name: New extra
+description: Ask for a theme for an application that has none yet
+labels: [extras]
+type: Feature
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write the title as `extras/<application>: add theme support`, in lowercase.
+
+        Check the [extras folder](https://github.com/theamallalgi/zitchdog/tree/main/extras) first. If the application is already there, use "Update an extra" instead.
+  - type: input
+    id: application
+    attributes:
+      label: Application
+      description: The name of the application.
+    validations:
+      required: true
+  - type: dropdown
+    id: variants
+    attributes:
+      label: Variants
+      description: Which color schemes do you want? Pick both unless you have a reason not to.
+      multiple: true
+      options:
+        - grape
+        - pine
+    validations:
+      required: true
+  - type: input
+    id: docs
+    attributes:
+      label: Theme documentation
+      description: A link to the page that explains how to write a theme for this application.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Anything else we should know. Skip this if there is nothing.

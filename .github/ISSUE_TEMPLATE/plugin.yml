@@ -1,17 +1,19 @@
 name: Plugin support
-description: Request highlight groups for a plugin
-labels: [enhancement]
+description: Ask for colors for a Neovim plugin
+labels: ["nvim:plugin", enhancement]
+type: Task
 body:
   - type: markdown
     attributes:
       value: |
-        Title: `<plugin>: add support`.
+        Write the title as `nvim/<plugin>: add support`, in lowercase.
 
-        Popularity alone does not justify new support. Explain why the plugin belongs in the project.
+        A plugin being popular is not enough. Zitchdog stays small on purpose, so tell us why this one belongs.
   - type: input
     id: url
     attributes:
-      label: Plugin repository
+      label: Plugin link
+      description: The GitHub page of the plugin.
       placeholder: https://github.com/author/plugin-name
     validations:
       required: true
@@ -19,10 +21,11 @@ body:
     id: reason
     attributes:
       label: Why it belongs
+      description: Say what the plugin does and why Zitchdog users need it.
     validations:
       required: true
   - type: textarea
     id: groups
     attributes:
-      label: Groups that look wrong
-      description: Screenshots, `:Inspect` output or group names, if known.
+      label: What looks wrong now
+      description: Add screenshots or group names if you have them. Skip this if you do not.

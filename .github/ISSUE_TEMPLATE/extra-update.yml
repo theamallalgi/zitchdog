@@ -1,0 +1,41 @@
+name: Update an extra
+description: Fix a theme that already exists in the extras folder
+labels: [extras]
+type: Bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write the title as `extras/<application>: what is wrong`, in lowercase. Example: `extras/ghostty: pine variant is missing`.
+
+        The theme must already be in the [extras folder](https://github.com/theamallalgi/zitchdog/tree/main/extras). If it is not, use "New extra" instead.
+  - type: input
+    id: application
+    attributes:
+      label: Application
+      description: The name of the application.
+    validations:
+      required: true
+  - type: dropdown
+    id: variants
+    attributes:
+      label: Variants with the problem
+      description: Pick every color scheme that is affected.
+      multiple: true
+      options:
+        - grape
+        - pine
+    validations:
+      required: true
+  - type: textarea
+    id: broken
+    attributes:
+      label: What is wrong
+      description: Say what is broken or out of date. A screenshot helps.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Application version
+      description: The version of the application you are using. Skip this if you do not know it.

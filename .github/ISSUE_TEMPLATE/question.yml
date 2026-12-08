@@ -1,15 +1,16 @@
 name: Question
-description: Further information is requested
+description: Ask how something works
 labels: [question]
 body:
   - type: textarea
     id: question
     attributes:
       label: Question
+      description: Ask in plain words. One question per issue.
     validations:
       required: true
   - type: textarea
     id: context
     attributes:
-      label: Context
-      description: What you tried, your setup, links.
+      label: What you tried
+      description: Say what you already tried, and paste any links or settings that matter.
