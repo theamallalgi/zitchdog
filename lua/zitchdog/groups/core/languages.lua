@@ -39,7 +39,7 @@ function M.create(palette, zitch_pattern, config)
 		htmlBold = zitch_pattern.ForegroundBold,
 		htmlBoldUnderline = { fg = palette.white, bold = true, underline = true },
 		htmlBoldItalic = { fg = palette.white, bold = true, italic = true },
-		htmlBoldUnderlineItalic = { fg = palette.white, bold = true, italic = true },
+		htmlBoldUnderlineItalic = { fg = palette.white, bold = true, underline = true, italic = true },
 		htmlItalic = { fg = palette.white, italic = true },
 
 		-- JAVASCRIPT
