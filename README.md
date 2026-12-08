@@ -2,7 +2,10 @@
 
 ## Zitchdog
 
-a minimal, purple-based colorscheme designed to be soothing on the eyes. zitchdog is inspired by [daltonmenezes/aura-theme](https://github.com/daltonmenezes/aura-theme/), thoughtfully tuned for neovim and beyond, with a clean, considered aesthetic. no ugly borders on your panels, no unsightly little inconsistencies around the nooks and crannies. just a carefully crafted color palette that feels right.
+a minimal, purple-based colorscheme designed to be soothing on the eyes.
+zitchdog is inspired by [daltonmenezes/aura-theme](https://github.com/daltonmenezes/aura-theme/), thoughtfully tuned for neovim and beyond,
+with a clean, considered aesthetic. no ugly borders on your panels, no unsightly little inconsistencies
+around the nooks and crannies. just a carefully crafted color palette that feels right.
 
 ### Theme Variants
 
@@ -138,13 +141,19 @@ Currently there are 2 available variants - `zitchdog-grape`, `zitchdog-pine`
 
 `require("zitchdog")` loads `lua/zitchdog/init.lua`, the module's entrypoint. It exposes two functions:
 
-- `setup(opts)` merges your table into the config defaults using `vim.tbl_deep_extend("force", ...)`. It only updates config in memory, it does not touch the editor.
-- `load(opts)` is what actually applies the colorscheme. If `opts` is passed, it calls `setup(opts)` internally first, then builds the palette for the configured variant and sets every highlight group.
+- `setup(opts)` merges your table into the config defaults using `vim.tbl_deep_extend("force", ...)`.  
+  It only updates config in memory, it does not touch the editor.
+- `load(opts)` is what actually applies the colorscheme. If `opts` is passed, it calls `setup(opts)`  
+  internally first, then builds the palette for the configured variant and sets every highlight group.
 
-So `load({ variant = "pine" })` is really `setup({ variant = "pine" })` followed by `load()`. Calling `load()` alone just applies whatever is currently sitting in config, either the hardcoded defaults or whatever a prior setup() left behind.
+So `load({ variant = "pine" })` is really `setup({ variant = "pine" })` followed by `load()`.  
+Calling `load()` alone just applies whatever is currently sitting in config, either  
+the hardcoded defaults or whatever a prior setup() left behind.
 
 > [!NOTE]
-> If you're loading zitchdog via `colorscheme zitchdog-<variant>` instead of calling `load()` directly, call `setup()` with your config before that command runs. The `colors/` files just call `load()` with a hardcoded variant and nothing else, so anything you want applied has to already be in config by then.
+> If you're loading zitchdog via `colorscheme zitchdog-<variant>` instead of calling `load()` directly,
+> call `setup()` with your config before that command runs. The `colors/` files just call `load()`
+> with a hardcoded variant and nothing else, so anything you want applied has to already be in config by then.
 
 Set the Colorscheme in your `init.lua` file or a specific plugin file etc.
 
@@ -229,19 +238,24 @@ require('barbecue').setup {
 
 ### Palette API
 
-You can read the active variant's palette through `require("zitchdog.colors")` and use it to define your own highlight groups, for example to style third-party plugins like `bufferline.nvim` or `tabby.nvim`.
+You can read the active variant's palette through `require("zitchdog.colors")` and use it to
+define your own highlight groups, for example to style third-party plugins like `bufferline.nvim` or `tabby.nvim`.
 
 ```lua
 local palette = require("zitchdog.colors").setup()
 vim.api.nvim_set_hl(0, "CustomHighlight", { fg = palette.purple, bg = palette.amethyst })
 ```
 
-- `setup(opts)` returns a copy of the palette of the currently active variant, including any `fg`, `bg` and `colors` overrides from your config. Editing the returned table does not affect the colorscheme.
-- `opts.variant` is optional and reads a specific variant regardless of the active one, e.g. `setup({ variant = "pine" })`.
+- `setup(opts)` returns a copy of the palette of the currently active variant,  
+  including any `fg`, `bg` and `colors` overrides from your config.  
+  Editing the returned table does not affect the colorscheme.
+- `opts.variant` is optional and reads a specific variant regardless of the active one,  
+  e.g. `setup({ variant = "pine" })`.
 - `get(opts)` is an alias of `setup(opts)`.
 
 > [!NOTE]
-> The palette is a snapshot taken when you call it, and loading a colorscheme clears custom highlight groups. Define your groups inside a `ColorScheme` autocmd so they follow variant switches:
+> The palette is a snapshot taken when you call it, and loading a colorscheme clears custom highlight groups.
+> Define your groups inside a `ColorScheme` autocmd so they follow variant switches:
 
 ```lua
 vim.api.nvim_create_autocmd("ColorScheme", {
