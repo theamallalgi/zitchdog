@@ -1,5 +1,9 @@
--- tests/run.lua
+-- tests/run.lua: unit spec
+
 -- usage: nvim -l tests/run.lua [filter]
+-- INFO: loads every tests/spec/*_spec.lua, runs each it inside pcall, and prints `*` for a pass and `f` for a fail.
+-- INFO: at the end it prints the totals and the full text of each failure. the exit code is 0 only if nothing failed
+-- INFO: and at least one test ran.
 
 local root = vim.fn.fnamemodify(debug.getinfo(1, "S").source:sub(2), ":p:h:h")
 vim.opt.rtp:prepend(root)
@@ -9,6 +13,35 @@ local filter = arg[1]
 local passed, failed = 0, 0
 local failures = {} ---@type string[]
 local scope = {} ---@type string[]
+
+-- no color when piped, redirected, or when NO_COLOR is set
+local uv = vim.uv or vim.loop
+local useColor = uv.guess_handle(1) == "tty" and os.getenv("NO_COLOR") == nil
+
+---@param code string
+---@param text string
+---@return string
+local function paint(code, text)
+	return useColor and ("\27[" .. code .. "m" .. text .. "\27[0m") or text
+end
+
+---@param text string
+---@return string
+local function green(text)
+	return paint("32", text)
+end
+
+---@param text string
+---@return string
+local function red(text)
+	return paint("31", text)
+end
+
+---@param text string
+---@return string
+local function yellow(text)
+	return paint("33", text)
+end
 
 ---@param name string
 ---@param fn fun()
@@ -25,10 +58,10 @@ function _G.it(name, fn)
 	local ok, err = pcall(fn)
 	if ok then
 		passed = passed + 1
-		io.write(".")
+		io.write(green("*"))
 	else
 		failed = failed + 1
-		io.write("F")
+		io.write(red("f"))
 		table.insert(failures, label .. "\n    " .. tostring(err):gsub("\n", "\n    "))
 	end
 end
@@ -74,8 +107,22 @@ for _, file in ipairs(specs) do
 	end
 end
 
-print(("\n\n%d passed, %d failed"):format(passed, failed))
-for _, f in ipairs(failures) do
-	print("\nFAIL " .. f)
+local total = passed + failed
+
+if total == 0 then
+	io.write(yellow("-"))
 end
-os.exit(failed == 0 and 0 or 1)
+
+local passedText = green(passed .. " passed (*)")
+local failedText = failed > 0 and red(failed .. " failed (f)") or (failed .. " failed (f)")
+io.write("\n\n" .. passedText .. ", " .. failedText .. "\n")
+
+for _, f in ipairs(failures) do
+	io.write("\n" .. red("FAIL") .. " " .. f .. "\n")
+end
+
+if total == 0 then
+	io.write("\n" .. yellow("no tests ran") .. "\n")
+end
+
+os.exit((failed == 0 and total > 0) and 0 or 1)

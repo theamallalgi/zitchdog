@@ -1,3 +1,9 @@
+# triage.yml: maintenance
+
+# INFO: sets milestone 2 (extras expansion) on issues labeled `extras`
+# INFO: see: https://github.com/theamallalgi/zitchdog/milestone/2
+# INFO: issues with another milestone are not affected.
+
 name: Triage
 
 on:

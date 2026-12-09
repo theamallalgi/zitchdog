@@ -1,3 +1,8 @@
+-- tests/spec/palette_spec.lua: unit spec
+
+-- INFO: grape and pine must have exactly the same color names,
+-- INFO: nothing missing and nothing extra. every value must be a valid #rrggbb
+
 local palettes = require("zitchdog.common.palette").variants
 
 describe("palette", function()

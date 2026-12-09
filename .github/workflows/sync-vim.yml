@@ -1,3 +1,10 @@
+# sync-vim.yml: vim port generator
+
+# NOTE: runs on all pushes to main that touches `lua/**`
+# NOTE: runs on `scripts/generate_vim.lua` or the workflow itself
+# INFO: generates vim port into `build/vim`, smoke tests both variants, and pushes to:
+# INFO: see: https://github.com/theamallalgi/zitchdog.vim
+
 name: Sync Vim port
 
 on:

@@ -1,4 +1,7 @@
--- scripts/dump_groups.lua
+-- scripts/dump_groups.lua: comparison helper
+
+-- INFO: writes every highlight group of one variant to a sorted text file,
+-- INFO: first as the theme defines it, then after `resolved` as Neovim actually stored it.
 
 local legacyWords = {
 	bold = "bold",

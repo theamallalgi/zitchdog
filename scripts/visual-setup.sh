@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
-# Installs the plugins the visual snapshots need, into the isolated root.
-# Idempotent. Run once per machine, and again after tests/lazy-lock.json changes.
+
+# scripts/visual-setup.sh: visual snapshot
+
+# INFO: clones lazy.nvim, pins it and installs the plugins from tests/lazy-lock.json
+# INFO: the plugins the visual snapshots need ( into the isolated root )
+# INFO: idempotent. run once per machine, and again after tests/lazy-lock.json changes.
 
 set -euo pipefail
 

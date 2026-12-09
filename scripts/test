@@ -1,5 +1,11 @@
 #!/usr/bin/env bash
 
+# scripts/test: unit spec runner
+
+# INFO: runs unit specs.
+# INFO: calls `nvim -l tests/run.lua [filter]`
+# INFO: the filter is a plain substring of the spec file path.
+
 set -euo pipefail
 
 cd "$(dirname "$0")/.."

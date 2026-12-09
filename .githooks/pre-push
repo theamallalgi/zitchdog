@@ -1,5 +1,13 @@
 #!/usr/bin/env bash
 
+# pre-push: pre-push hook
+
+# INFO: runs stylua check.
+# INFO: if files need formatting, formats them and stops the push (commit again!)
+# INFO: then runs luacheck, then `scripts/verify-noop.sh`
+# NOTE: It does not run unit specs or snapshots
+# NOTE: any deliberate color change fails the last step, so push those with `--no-verify`
+
 set -e
 
 echo '------'

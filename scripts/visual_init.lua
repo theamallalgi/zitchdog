@@ -1,7 +1,11 @@
--- scripts/visual_init.lua
--- Init for the visual snapshots. Plugins are installed by scripts/visual-setup.sh
--- into an isolated root (see scripts/visual-env.sh). Nothing is cloned here:
--- a blocking clone before the first draw is what blanked the snapshots.
+-- scripts/visual_init.lua: visual snapshot
+
+-- INFO: init for the visual snapshots. plugins are installed by scripts/visual-setup.sh
+-- INFO: into an isolated root (see scripts/visual-env.sh). nothing is cloned here:
+-- INFO: a blocking clone before the first draw is what blanked the snapshots.
+-- INFO: it loads the theme, then the plugins, then reads ZITCHDOG_TRIGGER to open a popup:
+-- INFO: telescope opens find_files, noice opens a command line,
+-- INFO: alpha opens the dashboard, blink types con in insert mode to open the completion menu.
 
 local script_path = debug.getinfo(1, "S").source:sub(2)
 local repo_root = vim.fn.fnamemodify(script_path, ":p:h:h")

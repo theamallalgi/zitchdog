@@ -1,3 +1,10 @@
+# ci.yml: main ci check
+
+# NOTE: runs on every push to main (and PRs - cannot merge while any step fails)
+# INFO: LINT JOBS: runs `stylua --check lua/ scripts/ colors/ tests/`, then luacheck on the same dirs
+# INFO: TEST JOBS: installs stable neovim, runs `./scripts/test` --
+# INFO: then loads both variants headless and fails if colorscheme zitchdog-<variant> raises an error.
+
 name: CI
 
 on:

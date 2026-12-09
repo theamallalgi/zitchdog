@@ -1,3 +1,11 @@
+-- tests/spec/groups_spec.lua: unit spec
+
+-- INFO: builds each palette and calls create() on every module under lua/zitchdog/groups/
+-- INFO: every module must export create(). every plugin module must export a url starting with https://github.com/
+-- INFO: no highlight group may be defined in two modules.
+-- INFO: every group may only use known attributes, and every fg, bg and sp must be NONE or #rrggbb.
+-- INFO: a misspelled attribute fails here
+
 local root = vim.fn.fnamemodify(debug.getinfo(1, "S").source:sub(2), ":p:h:h:h")
 local core = require("zitchdog.common.core")
 local config = vim.deepcopy(require("zitchdog.config").options)

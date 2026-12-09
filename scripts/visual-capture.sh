@@ -1,6 +1,10 @@
+# scripts/visual-capture.sh: visual snapshot
+
+# INFO: sourced by scripts/snapshot.sh and scripts/verify-visual.sh.
+# INFO: provides captureScreen. runs nvim in a private tmux server at 120 by 40,
+# INFO: waits until the screen is non-blank and unchanged for 1 second, saves it with color escape codes.
+
 # shellcheck shell=bash
-# scripts/visual-capture.sh
-# Sourced by snapshot.sh and verify-visual.sh. Provides captureScreen.
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit
 # shellcheck source=scripts/visual-env.sh

@@ -1,6 +1,8 @@
-# scripts/visual-env.sh
-# Sourced by the visual scripts. Points every nvim directory at one isolated
-# root, so plugins, state and lazy-lock never touch the real config.
+# scripts/visual-env.sh: visual snapshot
+
+# INFO: sourced by the visual scripts. points XDG dirs at one isolated root: `~/.cache/zitchdog-visual`
+# INFO: so plugins, state and lazy-lock never touch the real config.
+
 # shellcheck shell=bash
 
 ZITCHDOG_VISUAL_ROOT="${ZITCHDOG_VISUAL_ROOT:-${XDG_CACHE_HOME:-$HOME/.cache}/zitchdog-visual}"

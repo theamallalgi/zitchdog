@@ -1,4 +1,7 @@
--- scripts/minimal_init.lua
+-- scripts/minimal_init.lua: comparison helper
+
+-- INFO: bare, used by headless runs (line numbers, termguicolors etc.)
+
 vim.opt.rtp:prepend(vim.fn.getcwd())
 
 vim.o.number = true

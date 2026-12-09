@@ -1,3 +1,10 @@
+-- tests/spec/cterm_spec.lua: unit spec
+
+-- INFO: 3 tests for the hex to 256-color converter.
+-- INFO: black and white land on the first and last cube colors (16 and 231).
+-- INFO: near grays use the gray ramp (#808080 gives 244, #0b080e gives 232).
+-- INFO: anything that is not #rrggbb returns the string NONE
+
 local cterm = require("zitchdog.common.cterm")
 
 describe("cterm", function()

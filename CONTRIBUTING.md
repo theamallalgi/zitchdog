@@ -407,8 +407,6 @@ tests: capture pine snapshots
 fix cursorline in clean mode
 ```
 
-Labels are listed in [Labels](#labels). A maintainer adds them.
-
 A pull request includes:
 
 - what the change does and why it is needed
