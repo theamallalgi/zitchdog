@@ -3,7 +3,7 @@
 -- INFO: tests against a local nvim instance.
 -- INFO: both colorschemes must load and set vim.g.colors_name. loading the same variant twice must give identical highlights
 -- INFO: setup() must update the shared config. link groups must work. boolean attributes must turn on when true and stay off when false
--- INFO: objections for cyan and blue (check code). transparent_bg = true must remove the Normal background
+-- INFO: ANSI cyan (terminal_color_6) must differ from ANSI blue (terminal_color_4). transparent_bg = true must remove the Normal background
 
 local variants = { "grape", "pine" }
 
