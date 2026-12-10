@@ -1,3 +1,8 @@
+-- lua/zitchdog/groups/core/palette.lua: palette groups
+
+-- INFO: one Zitch<Name> (foreground) and one ZitchBg<Name> (background) group for every palette color.
+-- NOTE: a new palette key should get both groups here. no test checks this.
+
 local M = {}
 
 ---@param palette ZitchdogPalette

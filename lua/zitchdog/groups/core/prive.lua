@@ -1,3 +1,7 @@
+-- lua/zitchdog/groups/core/prive.lua: extra groups
+
+-- INFO: custom groups, no additions to this file will be accepted.
+
 local M = {}
 
 ---@param palette ZitchdogPalette

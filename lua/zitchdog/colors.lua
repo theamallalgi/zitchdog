@@ -1,3 +1,8 @@
+-- lua/zitchdog/colors.lua: palette api
+
+-- INFO: returns a copy of the resolved palette (variant plus fg, bg and colors overrides): require("zitchdog.colors").get()
+-- INFO: variant order: the argument, then vim.g.colors_name, then the last loaded config, then the default.
+
 local M = {}
 
 ---@class ZitchdogColorsOpts

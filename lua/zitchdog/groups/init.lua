@@ -1,4 +1,7 @@
--- lua/zitchdog/groups/init.lua
+-- lua/zitchdog/groups/init.lua: group collector
+
+-- INFO: finds every module under groups/ (core and plugins, sorted by name) and merges what its create(palette, pattern, config) returns.
+-- INFO: there is no registry: a new group module is picked up by being in the folder. on a name clash the later module wins.
 
 local M = {}
 

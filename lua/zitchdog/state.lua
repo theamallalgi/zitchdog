@@ -1,3 +1,8 @@
+-- lua/zitchdog/state.lua: shared state
+
+-- INFO: keeps the palette and options of the last load, so companion modules such as the lualine theme stay in sync.
+-- INFO: written by createTheme() in common/core.lua, read by colors.lua.
+
 local M = {}
 
 ---@class ZitchdogState

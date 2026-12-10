@@ -1,3 +1,9 @@
+-- lua/zitchdog/common/core.lua: theme core
+
+-- INFO: createPaletteByVariant: the palette of a variant with the fg, bg and colors overrides applied, on a copy.
+-- INFO: createZitchPattern: the shared base groups (Red, GreenBold, PurpleUnderline ...) that every group module receives.
+-- INFO: createTheme: sets the terminal colors, builds the groups, runs `hi clear`, applies them and stores the palette in state.
+
 local core = {}
 
 ---@class ZitchdogHighlight: vim.api.keyset.highlight
