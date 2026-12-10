@@ -11,9 +11,14 @@ set -euo pipefail
 # shellcheck source=scripts/visual-capture.sh
 source "$(dirname "$0")/visual-capture.sh"
 
-RED='\033[0;31m'
-GREEN='\033[0;32m'
-RESET='\033[0m'
+# no colors when piped, redirected, or when NO_COLOR is set
+if [[ -t 1 && -z "${NO_COLOR:-}" ]]; then
+  RED=$'\033[0;31m'
+  GREEN=$'\033[0;32m'
+  RESET=$'\033[0m'
+else
+  RED='' GREEN='' RESET=''
+fi
 
 fail=0
 for baseline in tests/snapshots/*.snap; do
@@ -31,12 +36,12 @@ for baseline in tests/snapshots/*.snap; do
 
   tmp=$(mktemp)
   if ! captureScreen "$fixture" "$trigger" "$tmp"; then
-    echo -e "[${name}] ${RED}CAPTURE FAILED${RESET}"
+    echo "[${name}] ${RED}CAPTURE FAILED${RESET}"
     fail=1
   elif diff -q "$baseline" "$tmp" >/dev/null; then
-    echo -e "[${name}] ${GREEN}MATCH${RESET}"
+    echo "[${name}] ${GREEN}MATCH${RESET}"
   else
-    echo -e "[${name}] ${RED}CHANGED${RESET}"
+    echo "[${name}] ${RED}CHANGED${RESET}"
     diff "$baseline" "$tmp" || true
     fail=1
   fi
