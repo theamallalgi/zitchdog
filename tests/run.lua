@@ -4,6 +4,7 @@
 -- INFO: loads every tests/spec/*_spec.lua, runs each it inside pcall, and prints `*` for a pass and `f` for a fail.
 -- INFO: at the end it prints the totals and the full text of each failure. the exit code is 0 only if nothing failed
 -- INFO: and at least one test ran.
+-- INFO: colors are off when stdout is piped or redirected, or when NO_COLOR is set.
 
 local root = vim.fn.fnamemodify(debug.getinfo(1, "S").source:sub(2), ":p:h:h")
 vim.opt.rtp:prepend(root)
@@ -11,7 +12,7 @@ package.path = root .. "/tests/?.lua;" .. package.path
 
 local filter = arg[1]
 local passed, failed = 0, 0
-local failures = {} ---@type string[]
+local failures = {} ---@type { label: string, message: string }[]
 local scope = {} ---@type string[]
 
 -- no color when piped, redirected, or when NO_COLOR is set
@@ -62,7 +63,7 @@ function _G.it(name, fn)
 	else
 		failed = failed + 1
 		io.write(red("f"))
-		table.insert(failures, label .. "\n    " .. tostring(err):gsub("\n", "\n    "))
+		table.insert(failures, { label = label, message = (tostring(err):gsub("\n", "\n    ")) })
 	end
 end
 
@@ -96,12 +97,14 @@ for _, file in ipairs(specs) do
 		local chunk, err = loadfile(file)
 		if not chunk then
 			failed = failed + 1
-			table.insert(failures, file .. "\n    " .. err)
+			io.write(red("f"))
+			table.insert(failures, { label = file, message = err })
 		else
 			local ran, e = pcall(chunk)
 			if not ran then
 				failed = failed + 1
-				table.insert(failures, file .. "\n    " .. tostring(e))
+				io.write(red("f"))
+				table.insert(failures, { label = file, message = tostring(e) })
 			end
 		end
 	end
@@ -113,12 +116,12 @@ if total == 0 then
 	io.write(yellow("-"))
 end
 
-local passedText = green(passed .. " passed (*)")
+local passedText = passed > 0 and green(passed .. " passed (*)") or (passed .. " passed (*)")
 local failedText = failed > 0 and red(failed .. " failed (f)") or (failed .. " failed (f)")
 io.write("\n\n" .. passedText .. ", " .. failedText .. "\n")
 
 for _, f in ipairs(failures) do
-	io.write("\n" .. red("FAIL") .. " " .. f .. "\n")
+	io.write("\n" .. red("FAIL " .. f.label) .. "\n    " .. f.message .. "\n")
 end
 
 if total == 0 then
