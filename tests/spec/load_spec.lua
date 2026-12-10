@@ -4,6 +4,7 @@
 -- INFO: both colorschemes must load and set vim.g.colors_name. loading the same variant twice must give identical highlights
 -- INFO: setup() must update the shared config. link groups must work. boolean attributes must turn on when true and stay off when false
 -- INFO: ANSI cyan (terminal_color_6) must differ from ANSI blue (terminal_color_4). transparent_bg = true must remove the Normal background
+-- NOTE: tests that change options run inside isolated(), which puts the options and highlights back even when the test fails.
 
 local variants = { "grape", "pine" }
 
@@ -11,6 +12,19 @@ local variants = { "grape", "pine" }
 ---@return table
 local function hl(name)
 	return vim.api.nvim_get_hl(0, { name = name, link = true })
+end
+
+-- runs fn, then puts the options and highlights back, even when fn fails
+---@param fn fun()
+local function isolated(fn)
+	local config = require("zitchdog.config")
+	local saved = vim.deepcopy(config.options)
+	local success, err = pcall(fn)
+	config.options = saved
+	require("zitchdog").load()
+	if not success then
+		error(err, 0)
+	end
 end
 
 describe("load", function()
@@ -30,9 +44,10 @@ describe("load", function()
 	end)
 
 	it("setup() updates the shared config table", function()
-		require("zitchdog").setup({ italic_comments = true })
-		eq(require("zitchdog.config").options.italic_comments, true)
-		require("zitchdog").setup({ italic_comments = false })
+		isolated(function()
+			require("zitchdog").setup({ italic_comments = true })
+			eq(require("zitchdog.config").options.italic_comments, true)
+		end)
 	end)
 
 	it("link groups are applied (LspFloatWinNormal)", function()
@@ -73,8 +88,9 @@ describe("load", function()
 	end)
 
 	it("transparent_bg removes the Normal background", function()
-		require("zitchdog").load({ variant = "grape", transparent_bg = true })
-		eq(hl("Normal").bg, nil)
-		require("zitchdog").load({ transparent_bg = false })
+		isolated(function()
+			require("zitchdog").load({ variant = "grape", transparent_bg = true })
+			eq(hl("Normal").bg, nil)
+		end)
 	end)
 end)
