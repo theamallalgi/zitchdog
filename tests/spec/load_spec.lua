@@ -2,8 +2,9 @@
 
 -- INFO: tests against a local nvim instance.
 -- INFO: both colorschemes must load and set vim.g.colors_name. loading the same variant twice must give identical highlights
--- INFO: setup() must update the shared config. link groups must work. boolean attributes must turn on when true and stay off when false
--- INFO: ANSI cyan (terminal_color_6) must differ from ANSI blue (terminal_color_4). transparent_bg = true must remove the Normal background
+-- INFO: setup() must update the shared config. boolean attributes must turn on when true and stay off when false
+-- INFO: for each variant: link groups must work, ANSI cyan (terminal_color_6) must differ from ANSI blue (terminal_color_4),
+-- INFO: and transparent_bg = true must remove the Normal background
 -- NOTE: tests that change options run inside isolated(), which puts the options and highlights back even when the test fails.
 
 local variants = { "grape", "pine" }
@@ -50,10 +51,12 @@ describe("load", function()
 		end)
 	end)
 
-	it("link groups are applied (LspFloatWinNormal)", function()
-		require("zitchdog").load({ variant = "grape" })
-		ok(hl("LspFloatWinNormal").link, "LspFloatWinNormal ended up with no link")
-	end)
+	for _, variant in ipairs(variants) do
+		it(variant .. " link groups are applied (LspFloatWinNormal)", function()
+			require("zitchdog").load({ variant = variant })
+			ok(hl("LspFloatWinNormal").link, "LspFloatWinNormal ended up with no link")
+		end)
+	end
 
 	it("boolean attributes are applied and false stays off", function()
 		local core = require("zitchdog.common.core")
@@ -82,15 +85,19 @@ describe("load", function()
 		)
 	end)
 
-	it("ansi cyan is not the same color as ansi blue", function()
-		require("zitchdog").load({ variant = "grape" })
-		ok(vim.g.terminal_color_6 ~= vim.g.terminal_color_4, "terminal_color_6 equals terminal_color_4")
-	end)
-
-	it("transparent_bg removes the Normal background", function()
-		isolated(function()
-			require("zitchdog").load({ variant = "grape", transparent_bg = true })
-			eq(hl("Normal").bg, nil)
+	for _, variant in ipairs(variants) do
+		it(variant .. " ansi cyan is not the same color as ansi blue", function()
+			require("zitchdog").load({ variant = variant })
+			ok(vim.g.terminal_color_6 ~= vim.g.terminal_color_4, "terminal_color_6 equals terminal_color_4")
 		end)
-	end)
+	end
+
+	for _, variant in ipairs(variants) do
+		it(variant .. " transparent_bg removes the Normal background", function()
+			isolated(function()
+				require("zitchdog").load({ variant = variant, transparent_bg = true })
+				eq(hl("Normal").bg, nil)
+			end)
+		end)
+	end
 end)
