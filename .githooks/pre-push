@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# pre-push: pre-push hook
+# .githooks/pre-push: git hook
 
 # INFO: runs stylua check.
 # INFO: if files need formatting, formats them and stops the push (commit again!)

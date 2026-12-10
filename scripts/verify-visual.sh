@@ -1,5 +1,11 @@
 #!/usr/bin/env bash
 
+# scripts/verify-visual.sh: visual snapshot
+
+# INFO: re-captures every tests/snapshots/*.snap and compares it with the committed file. prints MATCH or CHANGED per snapshot, exits 1 if any differ.
+# INFO: needs `scripts/visual-setup.sh` run once on the machine.
+# NOTE: not in CI or the pre-push hook. an intentional color change on screen makes snapshots CHANGED: re-capture with `scripts/snapshot.sh`.
+
 set -euo pipefail
 
 # shellcheck source=scripts/visual-capture.sh

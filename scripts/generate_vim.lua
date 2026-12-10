@@ -1,4 +1,8 @@
+-- scripts/generate_vim.lua: generator
+
+-- INFO: writes the Vim port into <outDir> (default `build/vim`): the highlight files and the lightline schemes, per variant.
 -- INFO: usage: nvim --clean -l scripts/generate_vim.lua <outDir>
+-- NOTE: run by .github/workflows/sync-vim.yml, which copies the output to the Vim port repo.
 
 vim.opt.rtp:prepend(vim.fn.getcwd())
 
