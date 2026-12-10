@@ -1,6 +1,7 @@
 -- tests/spec/groups_spec.lua: unit spec
 
 -- INFO: builds each palette and calls create() on every module under lua/zitchdog/groups/
+-- INFO: every check runs for each variant and twice: with the default options, and with clean_mode and italic_comments on
 -- INFO: every module must export create(). every plugin module must export a url starting with https://github.com/
 -- INFO: no highlight group may be defined in two modules.
 -- INFO: every group may only use known attributes, and every fg, bg and sp must be NONE or #rrggbb.
@@ -8,7 +9,7 @@
 
 local root = vim.fn.fnamemodify(debug.getinfo(1, "S").source:sub(2), ":p:h:h:h")
 local core = require("zitchdog.common.core")
-local config = vim.deepcopy(require("zitchdog.config").options)
+local defaults = vim.deepcopy(require("zitchdog.config").options)
 
 local allowed = {
 	fg = true,
@@ -26,6 +27,27 @@ local allowed = {
 	nocombine = true,
 }
 
+-- the second set switches on every option that adds groups or changes how they look
+local optionSets = {
+	{ name = "default", options = {} },
+	{ name = "clean_mode and italic_comments", options = { clean_mode = true, italic_comments = true } },
+}
+
+---@return table[] one entry per variant and option set
+local function cases()
+	local list = {}
+	for variant in pairs(require("zitchdog.common.palette").variants) do
+		for _, set in ipairs(optionSets) do
+			table.insert(list, {
+				variant = variant,
+				label = variant .. " (" .. set.name .. ")",
+				config = vim.tbl_deep_extend("force", defaults, set.options),
+			})
+		end
+	end
+	return list
+end
+
 ---@return string[] module names such as "core.editor" or "plugins.oil"
 local function moduleNames()
 	local base = root .. "/lua/zitchdog/groups"
@@ -41,11 +63,12 @@ local function moduleNames()
 end
 
 describe("groups", function()
-	for variant in pairs(require("zitchdog.common.palette").variants) do
-		local palette = core.createPaletteByVariant(variant, config)
+	for _, case in ipairs(cases()) do
+		local config = case.config
+		local palette = core.createPaletteByVariant(case.variant, config)
 		local pattern = core.createZitchPattern(palette)
 
-		describe(variant, function()
+		describe(case.label, function()
 			it("every module exports create()", function()
 				for _, name in ipairs(moduleNames()) do
 					local mod = require("zitchdog.groups." .. name)
