@@ -19,6 +19,8 @@ function M.create(palette, zitch_pattern, config)
 		iCursor = { bg = palette.partingwhite },
 		lCursor = { bg = palette.magenta },
 		CursorIM = { bg = palette.magenta },
+		MCursor = { fg = palette.darkblack, bg = palette.blue },
+		MCursorVisual = { fg = "NONE", bg = palette.indigo },
 		Directory = zitch_pattern.GreenBold,
 		DiffAdd = { fg = palette.green, bg = palette.pine },
 		DiffChange = { fg = palette.blue, bg = palette.indigo },
